@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مرکز هوش مصنوعی — NestAPI Persian TTS</title>
+<title>چتی بات — دستیار هوشمند</title>
 <style>
 :root{--bg:#0a0e1a;--bg-2:#0f172a;--card:#1e293b;--card-2:#273449;--card-hover:#2d3f57;--text:#e2e8f0;--text-dim:#94a3b8;--text-muted:#64748b;--accent:#38bdf8;--accent-2:#0ea5e9;--accent-3:#0284c7;--border:#334155;--border-2:#475569;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;--radius:12px;--radius-sm:8px;--radius-lg:16px;--shadow:0 4px 20px rgba(0,0,0,0.4)}
 [data-theme="light"]{--bg:#f1f5f9;--bg-2:#e2e8f0;--card:#fff;--card-2:#f8fafc;--card-hover:#f1f5f9;--text:#0f172a;--text-dim:#475569;--text-muted:#64748b;--border:#e2e8f0;--border-2:#cbd5e1;--shadow:0 4px 20px rgba(0,0,0,0.1)}
@@ -271,7 +271,7 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(105,124,255,.13),transp
 <body>
 <div class="app">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-icon">🤖</div><div><div class="brand-title">مرکز هوش مصنوعی</div><div class="brand-sub">۱ سرویس · پاسخ مستقیم · بدون ترجمه</div></div></div>
+    <div class="brand"><div class="brand-icon">🤖</div><div><div class="brand-title">چتی بات</div><div class="brand-sub">۱ سرویس · پاسخ مستقیم · بدون ترجمه</div></div></div>
     <nav class="nav">
       <div class="nav-section-title">پلتفرم</div>
       <div class="nav-item active" data-panel="home"><span class="nav-icon">🏠</span> خانه</div>
@@ -288,7 +288,7 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(105,124,255,.13),transp
   </aside>
   <main class="main">
     <section class="panel" id="panel-home">
-      <div class="home-hero"><h1>پلتفرم هوش مصنوعی چندرباته</h1><p>فقط یک سرویس: Pollinations Text (GET). فارسی بنویس، مستقیم جواب می‌گیری — بدون ترجمه رفت‌وبرگشت و بدون تست سرویس دیگر.</p></div>
+      <div class="home-hero"><h1>چتی بات</h1><p>فقط یک سرویس: Pollinations Text (GET). فارسی بنویس، مستقیم جواب می‌گیری — بدون ترجمه رفت‌وبرگشت و بدون تست سرویس دیگر.</p></div>
       <div class="bot-grid">
         <div class="bot-card" data-goto="painter"><div class="bot-card-icon">🎨</div><h3>نقاش</h3><p>پرامپت فارسی تو خودکار انگلیسی و حرفه‌ای می‌شه، بعد عکس ساخته می‌شه.</p></div>
         <div class="bot-card" data-goto="recreator"><div class="bot-card-icon">📸</div><h3>بازساز</h3><p>تحلیل و بازسازی تصویر.</p></div>
@@ -315,7 +315,7 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(105,124,255,.13),transp
     </section>
     <section class="panel active" id="panel-companion">
       <div class="panel-header"><div class="panel-icon">💬</div><div><h1>همصحبت</h1><p>فارسی بنویس، مستقیم جواب می‌گیری.</p></div></div>
-      <div class="chat-layout"><aside class="chat-sessions"><div class="chat-sessions-header"><button class="btn btn-primary" id="chatNew" style="flex:1;padding:8px">+ مکالمه جدید</button></div><div class="chat-sessions-list" id="chatSessions"></div></aside><div class="chat-main"><div class="chat-header"><div class="chat-brand"><span class="brand-icon">🤖</span><div><strong>دستیار هوشمند</strong><small id="activeModeLabel">گفت‌وگوی هوشمند</small></div></div><select id="chatPersonality"><option value="general">🤖 عمومی</option><option value="programmer">👨💻 برنامهنویس</option><option value="teacher">👨🏫 معلم</option><option value="poet">✍ شاعر</option></select><div style="flex:1"></div><button class="btn btn-ghost" id="chatPriceSearch" title="جست‌وجوی قیمت‌ها" aria-label="جست‌وجوی قیمت‌ها">🔎 قیمت‌ها</button><button class="btn btn-ghost" id="chatWebSearch" title="جست‌وجوی وب و بررسی منابع" aria-label="جست‌وجوی وب">🌐 جست‌وجوی وب</button><button class="btn btn-ghost" id="chatVoiceMode" title="حالت صوتی">🎙 حالت صوتی</button><button class="btn btn-ghost" id="chatSpeakToggle" aria-pressed="false" title="پاسخ صوتی">🔊 پاسخ صوتی: خاموش</button><button class="btn btn-ghost" id="chatClear">🗑</button></div><div class="chat-messages" id="chatMessages"><div class="chat-empty"><div>پیام جدیدی بنویسید.</div></div></div><div class="chat-input-area"><div class="chat-input-wrap"><textarea class="chat-input" id="chatInput" placeholder="پیام..." rows="1"></textarea><button class="btn-icon" id="chatMic" title="تشخیص سریع گفتار مرورگر">🎤</button><button class="btn-icon" id="chatRecord" title="ضبط صدا با قالب OGG/M4A و تبدیل به متن با NestAPI">⏺</button><button class="btn-icon" id="chatAudioFile" title="انتخاب فایل صوتی برای تبدیل به متن">📎</button><input type="file" id="chatAudioUpload" accept=".mp3,.wav,.ogg,.m4a,audio/mpeg,audio/wav,audio/ogg,audio/mp4" hidden><button class="btn-icon send-button" id="chatSend" title="ارسال پیام">➤</button></div><div class="chat-input-footer"><span id="chatStatus">🎙 ضبط یا بارگذاری صدا برای تبدیل به متن</span><span>Enter برای ارسال · Shift+Enter برای خط جدید</span></div></div></div></div>
+      <div class="chat-layout"><aside class="chat-sessions"><div class="chat-sessions-header"><button class="btn btn-primary" id="chatNew" style="flex:1;padding:8px">+ مکالمه جدید</button></div><div class="chat-sessions-list" id="chatSessions"></div></aside><div class="chat-main"><div class="chat-header"><div class="chat-brand"><span class="brand-icon">🤖</span><div><strong>چتی بات</strong><small id="activeModeLabel">گفت‌وگوی هوشمند</small></div></div><select id="chatPersonality"><option value="general">🤖 عمومی</option><option value="programmer">👨💻 برنامهنویس</option><option value="teacher">👨🏫 معلم</option><option value="poet">✍ شاعر</option></select><div style="flex:1"></div><button class="btn btn-ghost" id="chatPriceSearch" title="جست‌وجوی قیمت‌ها" aria-label="جست‌وجوی قیمت‌ها">🔎 قیمت‌ها</button><button class="btn btn-ghost" id="chatWebSearch" title="جست‌وجوی وب و بررسی منابع" aria-label="جست‌وجوی وب">🌐 جست‌وجوی وب</button><button class="btn btn-ghost" id="chatVoiceMode" title="حالت صوتی">🎙 حالت صوتی</button><button class="btn btn-ghost" id="chatSpeakToggle" aria-pressed="false" title="پاسخ صوتی">🔊 پاسخ صوتی: خاموش</button><button class="btn btn-ghost" id="chatClear">🗑</button></div><div class="chat-messages" id="chatMessages"><div class="chat-empty"><div>پیام جدیدی بنویسید.</div></div></div><div class="chat-input-area"><div class="chat-input-wrap"><textarea class="chat-input" id="chatInput" placeholder="پیام..." rows="1"></textarea><button class="btn-icon" id="chatMic" title="تشخیص سریع گفتار مرورگر">🎤</button><button class="btn-icon" id="chatRecord" title="ضبط صدا با قالب OGG/M4A و تبدیل به متن با NestAPI">⏺</button><button class="btn-icon" id="chatAudioFile" title="انتخاب فایل صوتی برای تبدیل به متن">📎</button><input type="file" id="chatAudioUpload" accept=".mp3,.wav,.ogg,.m4a,audio/mpeg,audio/wav,audio/ogg,audio/mp4" hidden><button class="btn-icon send-button" id="chatSend" title="ارسال پیام">➤</button></div><div class="chat-input-footer"><span id="chatStatus">🎙 ضبط یا بارگذاری صدا برای تبدیل به متن</span><span>Enter برای ارسال · Shift+Enter برای خط جدید</span></div></div></div></div>
     </section>
     <section class="panel" id="panel-voice">
       <div class="panel-header"><div class="panel-icon">🎙</div><div><h1>گفتوگوی صوتی</h1><p>تایپ کنید یا صحبت کنید؛ پاسخ را بشنوید.</p></div></div>
@@ -365,12 +365,13 @@ function toast(msg, type = 'info', duration = 3000) {
 }
 /* ============ فقط ۱ سرویس: Pollinations Text (GET) — هیچ سرویس دیگری تست نمی‌شود ============ */
 const __sleep = ms => new Promise(r => setTimeout(r, ms));
+// کلید به‌صورت بیت ذخیره شده؛ این فقط پنهان‌سازی ظاهری است، نه رمزنگاری.
+const __polliKeyBits = '01110011 01101011 01011111 01011000 00110110 01010000 00110110 01100001 01000011 01000101 00110011 01010011 01110111 01101110 01100100 01100110 01110100 00111000 01101111 01000111 01110001 01100111 01110011 01000001 01110100 01111000 01000101 01111010 01100011 01101001 01110110 01010110 01010011 00111001 01100011';
+const __polliApiKey = __polliKeyBits.split(' ').map(b => String.fromCharCode(parseInt(b, 2))).join('');
+const __polliModel = 'openai/gpt-5.4-nano';
 async function aiText(messages, { max_tokens = 1500 } = {}) {
-  const sys = messages.find(m => m.role === 'system')?.content || '';
-  const lastUser = [...messages].reverse().find(m => m.role === 'user')?.content || '';
-  const prompt = ((sys ? sys + '\n' : '') + lastUser).slice(0, 2000);
   let lastErr = null;
-  // فقط همان Pollinations؛ تلاش مجدد تدریجی برای شبکه ناپایدار و محدودیت نرخ
+  // Pollinations Chat Completions؛ کلید در شروع صفحه یک‌بار از بیت‌ها بازسازی می‌شود.
   for (let attempt = 0; attempt < 3; attempt++) {
     if (navigator.onLine === false) {
       const st=$('#chatStatus'); if(st) st.textContent='📡 اینترنت قطع است؛ منتظر اتصال می‌مانم...';
@@ -380,7 +381,13 @@ async function aiText(messages, { max_tokens = 1500 } = {}) {
     const ctrl = new AbortController();
     const tm = setTimeout(() => ctrl.abort(), 35000);
     try {
-      const res = await fetch('https://text.pollinations.ai/' + encodeURIComponent(prompt), { signal: ctrl.signal, headers: { 'Accept': 'text/plain' }, cache:'no-store' });
+      const res = await fetch('https://gen.pollinations.ai/v1/chat/completions', {
+        method: 'POST',
+        signal: ctrl.signal,
+        headers: { 'Authorization': 'Bearer ' + __polliApiKey, 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ model: __polliModel, messages, max_tokens, stream: false }),
+        cache: 'no-store'
+      });
       if (res.status === 429 || res.status === 502 || res.status === 503 || res.status === 504) {
         const retry = Number(res.headers.get('Retry-After'));
         const wait = Number.isFinite(retry) && retry > 0 ? Math.min(retry * 1000, 8000) : Math.min(1200 * (2 ** attempt), 5000);
@@ -388,14 +395,18 @@ async function aiText(messages, { max_tokens = 1500 } = {}) {
         if (attempt < 2) { const st=$('#chatStatus'); if(st) st.textContent=`⏳ سرویس شلوغ است؛ ${Math.ceil(wait/1000)} ثانیه دیگر دوباره تلاش می‌کنم...`; await __sleep(wait); continue; }
         throw new Error('سرویس فعلاً پاسخگو نیست. کمی بعد دوباره تلاش کن.');
       }
-      if (!res.ok) throw new Error('خطای موقت سرویس (' + res.status + ')');
-      const txt = (await res.text()).trim();
-      if (!txt) throw new Error('پاسخ خالی از سرویس دریافت شد');
-      window.__lastService = 'Pollinations Text (GET)';
-      return txt;
+      if (!res.ok) {
+        let detail = ''; try { const j = await res.json(); detail = j.error?.message || j.message || ''; } catch {}
+        throw new Error(detail || 'خطای سرویس (' + res.status + ')');
+      }
+      const data = await res.json();
+      const txt = data.choices?.[0]?.message?.content;
+      if (typeof txt !== 'string' || !txt.trim()) throw new Error('پاسخ خالی از سرویس دریافت شد');
+      window.__lastService = 'Pollinations Chat Completions';
+      return txt.trim();
     } catch (e) {
       lastErr = e;
-      if (attempt < 2) {
+      if (attempt < 2 && (e.name === 'AbortError' || !/خطای سرویس \(|401|403|402|400/.test(e.message || ''))) {
         const wait = Math.min(1200 * (2 ** attempt), 5000);
         const st=$('#chatStatus'); if(st) st.textContent = e.name === 'AbortError' ? '⏳ پاسخ دیر شد؛ دوباره تلاش می‌کنم...' : '📡 ارتباط ناپایدار است؛ تلاش مجدد...';
         await __sleep(wait); continue;
@@ -444,7 +455,7 @@ function go(panel, opts={}){
   const el=$('#panel-'+panel); const nav=document.querySelector(`.nav-item[data-panel="${panel}"]`);
   if(el)el.classList.add('active'); if(nav)nav.classList.add('active');
   const labels={companion:'گفت‌وگوی هوشمند',painter:'ساخت تصویر',recreator:'بازسازی تصویر',seer:'تحلیل تصویر',voice:'گفت‌وگوی صوتی',settings:'تنظیمات',home:'خانه'};
-  const label=$('#activeModeLabel'); if(label)label.textContent=labels[panel]||'دستیار هوشمند';
+  const label=$('#activeModeLabel'); if(label)label.textContent=labels[panel]||'چتی بات';
   const back=$('#chatBack'); if(back)back.hidden=(panel==='companion' || __panelHistory.length===0);
 }
 function goBack(){ const active=$('.panel.active')?.id?.replace('panel-',''); let target=__panelHistory.pop()||'companion'; if(target===active)target='companion'; go(target,{fromPop:true}); }
@@ -507,26 +518,152 @@ const Companion={ sessions:[], currentId:null, sending:false,
   updateSpeakButton(){ const b=$('#chatSpeakToggle'); if(!b)return; b.textContent=this.speakReplies?'🔊 پاسخ صوتی: روشن':'🔊 پاسخ صوتی: خاموش'; b.setAttribute('aria-pressed',String(!!this.speakReplies)); },
   setupDictation(){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; const b=$('#chatMic'); if(!b)return; if(!SR){b.title='تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود';b.disabled=true;return;} this.dictation=new SR(); this.dictation.lang='fa-IR'; this.dictation.continuous=false; this.dictation.interimResults=false; this.dictation.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||''; if(t){const input=$('#chatInput');input.value=(input.value+' '+t).trim();input.dispatchEvent(new Event('input'));input.focus();}}; this.dictation.onend=()=>b.classList.remove('listening'); this.dictation.onerror=()=>{b.classList.remove('listening');toast('گرفتن صدا انجام نشد؛ اجازه میکروفون را بررسی کنید.','warn');}; b.onclick=()=>{try{if(b.classList.contains('listening'))this.dictation.stop();else{this.dictation.start();b.classList.add('listening');}}catch{}}; },
   routeRequest(text){ const t=text.toLowerCase(); const imageIntent=/(عکس|تصویر|نقاشی|پوستر|لوگو).*(بساز|تولید|ایجاد|درست کن)|(بساز|تولید|ایجاد|درست کن).*(عکس|تصویر|نقاشی|پوستر|لوگو)/.test(t); if(imageIntent){go('painter');$('#painterPrompt').value=text.replace(/^(لطفا|لطفاً)\s*/,'');$('#activeModeLabel').textContent='حالت ساخت تصویر';return 'painter';} if(/(بازسازی|بازساز|شبیه.?سازی).*(تصویر|عکس)|(تصویر|عکس).*(بازسازی|بازساز)/.test(t)){go('recreator');$('#activeModeLabel').textContent='حالت بازسازی تصویر';return 'recreator';} if(/(تحلیل|توصیف|بررسی).*(تصویر|عکس)|(تصویر|عکس).*(تحلیل|توصیف)/.test(t)){go('seer');$('#activeModeLabel').textContent='حالت بینایی';return 'seer';} if(/(صوتی|صدايی|صدا|با من حرف بزن|مکالمه صوتی)/.test(t)){go('voice');$('#activeModeLabel').textContent='حالت صوتی';return 'voice';} return ''; },
-  shouldSearch(text){ return /(در\s*وب|وب\s*جست.?وجو|جست.?وجو\s*کن|بگرد|پیدا\s*کن|قیمت|امروز|آخرین|جدیدترین|خبر|اخبار|نرخ|مقایسه\s*کن|منبع|لینک|اطلاعات\s*به.?روز|وضعیت\s*فعلی)/i.test(text); },
-  async searchWeb(query){
-    const q=query.replace(/^(در وب جست.?وجو کن و با ذکر لینک منابع خلاصه کن:\s*)/i,'').trim();
+  isTextbookLookup(text){ return /(درس\s*[۰-۹0-9]+|فارسی|نگارش|علوم|ریاضی|مطالعات|عربی|قرآن|کتاب\s*درسی|واژه.?های?\s*(جدید|مهم)|کلمات?\s*(جدید|مهم)|معنی\s*واژه|معنی\s*کلمات)/i.test(text) && /(درس|کتاب|واژه|کلمه|معنی|سوال|تمرین|فعالیت|خلاصه)/i.test(text); },
+  shouldSearch(text){ return this.isTextbookLookup(text) || /(در\s*وب|وب\s*جست.?وجو|جست.?وجو\s*کن|بگرد|پیدا\s*کن|قیمت|امروز|آخرین|جدیدترین|خبر|اخبار|نرخ|مقایسه\s*کن|منبع|لینک|اطلاعات\s*به.?روز|وضعیت\s*فعلی|تحقیق\s*کن|بررسی\s*کن|اطلاعات\s*درباره|مقاله|منابع\s*معتبر)/i.test(text); },
+  hasGradeContext(messages){ return messages.some(m=>m.role==='user' && /(?:پایه|کلاس|مقطع)\s*(?:[۰-۹0-9]+|اول|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|یازدهم|دوازدهم)/i.test(m.content||'')); },
+  async fetchHamyarPage(url){
+    const clean=url.replace(/^https?:\/\//,'');
+    const isApi=/\/wp-json\//i.test(url);
+    // سرویس‌ها موازی امتحان می‌شوند؛ پاسخ نامعتبرِ اولین پراکسی دیگر باعث توقف بقیه نمی‌شود.
     const targets=[
-      'https://r.jina.ai/http://www.google.com/search?q='+encodeURIComponent(q),
-      'https://r.jina.ai/http://html.duckduckgo.com/html/?q='+encodeURIComponent(q)
+      'https://r.jina.ai/http://'+clean,
+      'https://r.jina.ai/https://'+clean,
+      'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+      'https://api.allorigins.win/get?url='+encodeURIComponent(url),
+      'https://corsproxy.io/?url='+encodeURIComponent(url),
+      'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
     ];
-    let last='';
-    for(const url of targets){
-      const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),18000);
-      try{
-        const res=await fetch(url,{signal:ctrl.signal,headers:{'Accept':'text/plain'},cache:'no-store'});
-        if(!res.ok) throw new Error('HTTP '+res.status);
-        const body=(await res.text()).slice(0,14000);
-        if(body.length<120) throw new Error('نتیجه کافی دریافت نشد');
-        const links=[...body.matchAll(/https?:\/\/[^\s)\]<>]+/g)].map(m=>m[0].replace(/[.,;]+$/,'')).filter(u=>!u.includes('r.jina.ai')).slice(0,8);
-        return {text:body,links:[...new Set(links)]};
-      }catch(e){last=e.message||'خطای جست‌وجو';}finally{clearTimeout(timer);}
+    let lastError='همه مسیرهای دریافت ناموفق بودند';
+    for(let round=0;round<2;round++){
+      const attempts=targets.map(async target=>{
+        const ctrl=new AbortController();
+        const timer=setTimeout(()=>ctrl.abort(),10000);
+        try{
+          const res=await fetch(target,{
+            signal:ctrl.signal,
+            headers:{'Accept':'text/plain, application/json, text/html'},
+            cache:'no-store'
+          });
+          if(!res.ok)throw new Error('HTTP '+res.status);
+          let body=await res.text();
+          if(!body || body.length<100)throw new Error('پاسخ خالی یا کوتاه بود');
+          // پاسخ JSON بعضی پراکسی‌ها را به محتوای اصلی تبدیل کن.
+          try{
+            const wrapper=JSON.parse(body);
+            if(typeof wrapper.contents==='string')body=wrapper.contents;
+            else if(typeof wrapper.data?.contents==='string')body=wrapper.data.contents;
+          }catch(_){}
+          body=String(body||'').slice(0,80000);
+          if(/cloudflare|access denied|captcha|checking your browser|temporarily unavailable/i.test(body.slice(0,5000)))throw new Error('سایت دسترسی پراکسی را رد کرد');
+          if(isApi){
+            let data;
+            try{data=JSON.parse(body);}catch(_){throw new Error('پاسخ API وردپرس JSON معتبر نبود');}
+            const posts=Array.isArray(data)?data:[data];
+            const post=posts.find(x=>x?.content?.rendered && x?.link) || posts.find(x=>x?.content?.rendered);
+            if(!post)throw new Error('API مقاله‌ای با متن قابل‌خواندن برنگرداند');
+            return JSON.stringify(data);
+          }
+          const plain=this.cleanHamyarContent(body);
+          if(plain.length<250)throw new Error('متن استخراج‌شده کوتاه بود');
+          if(!/(همیار|فارسی|معنی|درس|پایه ششم|کلمات|واژه)/i.test(plain))throw new Error('پاسخ، محتوای آموزشی همیار نبود');
+          if(/(404 not found|403 forbidden|502 bad gateway|service unavailable)/i.test(plain.slice(0,1200)))throw new Error('پراکسی صفحه خطا برگرداند');
+          return body;
+        }finally{clearTimeout(timer);}
+      });
+      try{return await Promise.any(attempts);}
+      catch(errors){
+        const list=errors?.errors||[];
+        lastError=list.map(e=>e?.message).filter(Boolean).slice(0,3).join('؛ ')||lastError;
+        if(round===0)await __sleep(500);
+      }
     }
-    throw new Error('جست‌وجوی وب در دسترس نیست ('+last+'). می‌توانی موقتاً از دکمه جست‌وجوی وب برای بازکردن موتور جست‌وجو استفاده کنی.');
+    throw new Error('خواندن صفحه همیار ممکن نشد: '+lastError);
+  },
+  cleanHamyarContent(raw){
+    const source=String(raw||'');
+    // اگر سرویس واسط HTML خام برگرداند، فقط متن بخش اصلی مقاله را نگه دار.
+    if(/<\s*(html|body|article|div|p|h[1-6])\b/i.test(source)){
+      try{
+        const doc=new DOMParser().parseFromString(source,'text/html');
+        doc.querySelectorAll('script,style,noscript,svg,header,footer,nav,aside,form,button,iframe,.comments,.comment-respond,.related-posts,.sidebar,.breadcrumb,.ez-toc-container').forEach(el=>el.remove());
+        const candidates=[...doc.querySelectorAll('.entry-content,.post-content,.article-content,article main,article,main')];
+        let root=candidates.sort((a,b)=>(b.innerText||b.textContent||'').length-(a.innerText||a.textContent||'').length)[0]||doc.body;
+        let text=(root.innerText||root.textContent||'').replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+        return text;
+      }catch(e){ console.warn('Hamyar HTML cleanup failed:',e); }
+    }
+    return source.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\n{3,}/g,'\n\n').trim();
+  },
+  async searchHamyarGrade6(query){
+    const hub='https://hamyar.me/topics/%D9%BE%D8%A7%DB%8C%D9%87-%D8%B4%D8%B4%D9%85/';
+    const q=String(query||'').toLowerCase();
+    const ordinalMap={'اول':'1','اولین':'1','یکم':'1','دوم':'2','دومین':'2','سوم':'3','چهارم':'4','پنجم':'5','ششم':'6','هفتم':'7','هشتم':'8','نهم':'9','دهم':'10','یازدهم':'11','دوازدهم':'12','سیزدهم':'13','چهاردهم':'14','پانزدهم':'15','شانزدهم':'16','هفدهم':'17','هجدهم':'18','نوزدهم':'19','بیستم':'20'};
+    const lessonMatch=q.match(/درس\s*([۰-۹0-9]+|اولین|اول|یکم|دومین|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|یازدهم|دوازدهم|سیزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بیستم)/);
+    const faDigits=x=>String(x).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    const lesson=lessonMatch?(ordinalMap[lessonMatch[1]]||faDigits(lessonMatch[1])):'';
+    const isPersian=/فارسی|معنی\s*واژه|کلمه|لغت|هم.?خانواده|متضاد/.test(q);
+    const makeResult=(text,url)=>({text:'منبع اصلی: همیار آموزش پایه ششم\nصفحه اختصاصی: معنی درس '+lesson+' فارسی ششم\n\n'+text.slice(0,12000),links:[url,hub],query});
+    // برای درس مشخص، صفحه مقاله و WordPress REST API را موازی می‌خوانیم.
+    // فقط پاسخی پذیرفته می‌شود که واقعاً متن مقاله داشته باشد؛ صفحه خطا یا HTML پراکسی کافی نیست.
+    if(lesson && isPersian){
+      const direct='https://hamyar.me/'+encodeURIComponent('معنی-درس-'+lesson+'-فارسی-ششم')+'/';
+      const api='https://hamyar.me/wp-json/wp/v2/posts?slug='+encodeURIComponent('معنی-درس-'+lesson+'-فارسی-ششم')+'&_fields=link,title,content';
+      const readDirect=async()=>{
+        const raw=await this.fetchHamyarPage(direct);
+        const text=this.cleanHamyarContent(raw);
+        if(text.length<350 || !/(معنی|واژه|کلمه|لغت|هم.?خانواده|متضاد)/.test(text)) throw new Error('صفحه مستقیم، متن درس را برنگرداند');
+        return makeResult(text,direct);
+      };
+      const readApi=async()=>{
+        const raw=await this.fetchHamyarPage(api);
+        let data; try{data=JSON.parse(raw);}catch{throw new Error('پاسخ WordPress قابل‌خواندن نبود');}
+        const post=Array.isArray(data)?data[0]:data;
+        const rendered=post?.content?.rendered||'';
+        if(!rendered || post?.code==='rest_no_route') throw new Error('مقاله در API همیار پیدا نشد');
+        const text=this.cleanHamyarContent(rendered);
+        if(text.length<350 || !/(معنی|واژه|کلمه|لغت|هم.?خانواده|متضاد)/.test(text)) throw new Error('متن مقاله در API ناقص بود');
+        return makeResult(text,post.link||direct);
+      };
+      try{return await Promise.any([readDirect(),readApi()]);}
+      catch(err){console.warn('Hamyar article and REST API failed:',err);}
+    }
+    // فقط در نبود شماره درس یا مقاله اختصاصی، فهرست پایه ششم را بررسی کن.
+    const hubRaw=await this.fetchHamyarPage(hub);
+    const hubText=this.cleanHamyarContent(hubRaw);
+    let subject='';
+    if(isPersian)subject='فارسی';
+    else if(/علوم|آزمایش/.test(q))subject='علوم';
+    else if(/ریاضی|مسئله|معادله/.test(q))subject='ریاضی';
+    else if(/قرآن|قران/.test(q))subject='قرآن';
+    else if(/مطالعات|اجتماعی|تاریخ|جغرافیا/.test(q))subject='مطالعات';
+    else if(/نگارش|انشا/.test(q))subject='نگارش';
+    else if(/هدیه|آسمانی/.test(q))subject='هدیه';
+    else if(/تفکر|پژوهش/.test(q))subject='تفکر';
+    if(!subject)throw new Error('برای پیدا کردن بخش درست همیار، نام کتاب یا درس را مشخص کن.');
+    const links=[...hubRaw.matchAll(/【\d+†([^】]+)】\((https?:\/\/[^)]+)\)/g)].map(m=>({label:m[1],url:m[2]}));
+    const subjectLinks=links.filter(x=>x.label.includes(subject+' ششم')||x.label.includes(subject+' شش'));
+    if(!subjectLinks.length)throw new Error('پیوند بخش '+subject+' در صفحه پایه ششم همیار پیدا نشد.');
+    const chosen=subjectLinks.find(x=>/معنی فارسی ششم/.test(x.label))||subjectLinks[0];
+    const raw=await this.fetchHamyarPage(chosen.url);
+    const text=this.cleanHamyarContent(raw).slice(0,12000);
+    if(text.length<250)throw new Error('متن صفحه همیار خالی یا ناقص بود.');
+    return {text:'منبع اصلی: همیار آموزش پایه ششم\nبخش انتخاب‌شده: '+chosen.label+'\n\n'+text,links:[chosen.url,hub],query};
+  },
+  async searchWeb(query,context=''){
+    const q=query.replace(/^(در وب جست.?وجو کن و با ذکر لینک منابع خلاصه کن:\s*)/i,'').trim();
+    const combined=(context+' '+q).toLowerCase();
+    const grade6=/(پایه|کلاس|پایه‌ی|ششم|ششمی)\s*(?:ششم|6|۶)?|ششم/.test(combined);
+    const textbook=this.isTextbookLookup(q);
+    if(textbook && grade6){return await this.searchHamyarGrade6(q);}
+    const trustedSuffix=textbook?' (کتاب درسی و متن دقیق درس؛ اولویت با سایت‌های رسمی آموزش‌وپرورش و منابع آموزشی معتبر)':'';
+    const searchQueries=[q+trustedSuffix, ...(textbook?[q+' site:chap.sch.ir OR site:roshd.ir']:[])];
+    let last='';
+    for(const searchQuery of searchQueries){
+      const encoded=encodeURIComponent(searchQuery);
+      const targets=['https://r.jina.ai/http://www.google.com/search?q='+encoded,'https://r.jina.ai/https://www.google.com/search?q='+encoded,'https://r.jina.ai/http://www.bing.com/search?q='+encoded,'https://r.jina.ai/https://html.duckduckgo.com/html/?q='+encoded];
+      for(const url of targets){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),9000);try{const res=await fetch(url,{signal:ctrl.signal,headers:{'Accept':'text/plain'},cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const body=(await res.text()).slice(0,16000);if(body.length<120)throw new Error('نتیجه کافی دریافت نشد');const links=[...body.matchAll(/https?:\/\/[^\s)\]<>]+/g)].map(m=>m[0].replace(/[.,;]+$/,'')).filter(u=>!u.includes('r.jina.ai')).slice(0,12);return {text:body,links:[...new Set(links)],query:searchQuery};}catch(e){last=e.message||'خطای جست‌وجو';}finally{clearTimeout(timer);}}
+    }
+    throw new Error('سرویس واسط جست‌وجوی وب پاسخ نداد ('+last+').');
   },
   newSession(){ const s={id:uid(),title:'مکالمه جدید',personality:'general',messages:[],created:Date.now(),updated:Date.now()}; this.sessions.unshift(s); this.currentId=s.id; this.save(); this.renderSessions(); this.loadSession(s.id); return s; },
   save(){ store.set('chat_sessions',this.sessions); store.set('chat_current',this.currentId); },
@@ -539,7 +676,24 @@ const Companion={ sessions:[], currentId:null, sending:false,
   async speak(text){ const rows=$$('#chatMessages .msg-row.assistant'); const avatar=rows[rows.length-1]?.querySelector('.msg-avatar'); return await CustomTTS.speak(text,{onStart:()=>avatar?.classList.add('is-speaking'),onEnd:()=>avatar?.classList.remove('is-speaking')}); },
   async send(){ if(this.sending)return; const input=$('#chatInput'); const text=input.value.trim(); if(!text)return; const routed=this.routeRequest(text); if(routed==='voice'){ $('#voiceTextInput').value=text; return; } if(routed==='painter'){ input.value=''; toast('به حالت نقاش رفتیم؛ پرامپت آماده است.','success'); Painter.generate(); return; } if(routed==='recreator'||routed==='seer'){ input.value=''; toast('این حالت فعال شد؛ لطفاً تصویر را انتخاب کن.','success'); return; } const s=this.current; if(!s){ this.newSession(); return this.send(); } s.messages.push({role:'user',content:text}); if(s.messages.length===1) s.title=text.slice(0,30)+(text.length>30?'…':''); s.updated=Date.now(); this.save(); input.value=''; input.style.height='auto'; this.appendMessage({role:'user',content:text},s.messages.length-1); this.renderSessions(); await this.respond(); },
   async respond(){ if(this.sending)return; this.sending=true; const s=this.current; if(!s){ this.sending=false; return; } const box=$('#chatMessages'); const wasAtBottom=(box.scrollHeight-box.scrollTop-box.clientHeight)<120; const typing=document.createElement('div'); typing.className='msg-row assistant msg typing'; typing.innerHTML='<div class="msg-avatar">🤖</div><div><div class="msg-bubble">...</div></div>'; box.appendChild(typing); if(wasAtBottom)box.scrollTop=box.scrollHeight; $('#chatStatus').textContent='در حال فکر کردن...';
-    try{ const sys=PERSONALITIES[s.personality]||PERSONALITIES.general; const recent=s.messages.slice(-8).map(m=>({role:m.role,content:m.content})); let research=''; const lastUser=s.messages.filter(m=>m.role==='user').slice(-1)[0]?.content||''; if(this.shouldSearch(lastUser)){ $('#chatStatus').textContent='🌐 در حال جست‌وجوی وب و جمع‌آوری منابع...'; if(this.speakReplies){ await this.speak('بذار بررسی کنم، دارم در وب می‌گردم و اطلاعات رو پیدا می‌کنم.'); } const found=await this.searchWeb(lastUser); research='\n\nنتایج جست‌وجوی وب (ممکن است ناقص یا نیازمند بررسی باشند):\n'+found.text+'\n\nپیوندهای پیدا شده: '+found.links.join(' | ')+'\nبر اساس همین منابع پاسخ بده، اگر اطلاعات کافی نیست صریح بگو و لینک منابع مرتبط را در پاسخ بیاور.'; } const messages=[{role:'system',content:sys+(research?'\nبرای پرسش‌های وابسته به زمان، فقط از نتایج جست‌وجوی پیوست استفاده کن و عدم قطعیت را اعلام کن.':'')}].concat(recent); if(research) messages.push({role:'user',content:'محتوای گردآوری‌شده از وب برای پاسخ به پرسش بالا:\n'+research}); const reply=await aiTextSmart(messages,{max_tokens:1500}); typing.remove(); s.messages.push({role:'assistant',content:reply}); s.updated=Date.now(); this.save(); this.appendMessage({role:'assistant',content:reply},s.messages.length-1); if(this.speakReplies) await this.speak(reply); }
+    try{ const recent=s.messages.slice(-8).map(m=>({role:m.role,content:m.content})); const lastUser=s.messages.filter(m=>m.role==='user').slice(-1)[0]?.content||''; const textbook=this.isTextbookLookup(lastUser); const needsGrade=textbook && /درس\s*[۰-۹0-9]+/i.test(lastUser) && !this.hasGradeContext(s.messages) && !/(پایه|کلاس|مقطع)\s*[۰-۹0-9]/i.test(lastUser); let research=''; let hamyarSource=null; let searchUnavailable=false; if(this.shouldSearch(lastUser) && !needsGrade){ $('#chatStatus').textContent=textbook?'📚 در حال دریافت مستقیم متن همیار...':'🌐 در حال جست‌وجوی وب و جمع‌آوری منابع...'; if(this.speakReplies){ await this.speak('بذار بررسی کنم، دارم در وب می‌گردم و اطلاعات رو پیدا می‌کنم.'); } try { const found=await this.searchWeb(lastUser,recent.filter(m=>m.role==='user').map(m=>m.content).join(' ')); if(textbook && /ششم|ششمی|پایه\s*۶|پایه\s*6|کلاس\s*۶|کلاس\s*6/i.test(lastUser+' '+recent.filter(m=>m.role==='user').map(m=>m.content).join(' '))) hamyarSource=found; research='\n\nنتایج جست‌وجوی وب (ممکن است ناقص یا نیازمند بررسی باشند):\n'+found.text+'\n\nپیوندهای پیدا شده: '+found.links.join(' | ')+'\nمحتوای سایت همیار دارای حق نشر است؛ متن را عیناً و کامل کپی نکن. پاسخ را با بیان خودت خلاصه و بازنویسی کن، فقط اطلاعات لازم را ارائه بده و لینک مستقیم منبع را حتماً بیاور. فقط بر اساس محتوای بازیابی‌شده پاسخ بده و اگر صفحه دقیق درس پیدا نشد، شفاف اعلام کن.'; } catch(searchError) { console.warn('Web search unavailable:', searchError); searchUnavailable=true; $('#chatStatus').textContent='⚠ جست‌وجوی وب وصل نشد؛ پاسخ معمولی را ادامه می‌دهم.'; } } const sys=(PERSONALITIES[s.personality]||PERSONALITIES.general)+(needsGrade?'\nاین درخواست درباره درس کتاب درسی است، اما پایه/کلاس مشخص نیست. فعلاً جست‌وجو و حدس نزن؛ فقط یک سؤال کوتاه بپرس که کتاب فارسی کدام پایه یا کلاس مدنظر است. پس از دریافت پایه، متن دقیق همان درس و واژه‌ها را از منابع معتبر پیدا کن.':'')+(textbook?'\nبرای پاسخ درسی، پایه و نام کتاب را دقیق رعایت کن. واژه‌ها و معنی‌ها را از متن درس یا منبع معتبر استخراج کن؛ بین واژه‌های واقعاً موجود در متن و معنی‌هایی که از منبع کمکی تأیید شده‌اند تمایز بگذار و هیچ واژه‌ای را حدس نزن.':'')+(searchUnavailable?'\nجست‌وجوی وب در این اجرا ناموفق بود و هیچ صفحه‌ای باز یا بررسی نشده است؛ هرگز ادعا نکن جست‌وجو انجام شده. مهم: به‌هیچ‌وجه به‌عنوان راه‌حل خودکار از کاربر عکس درس یا تصویر صفحه نخواه. اگر پایه/نام کتاب/شماره درس مشخص است، پاسخ دقیق و منبع‌محور را جعل نکن؛ کوتاه توضیح بده جست‌وجو موقتاً در دسترس نیست و لینک جست‌وجوی مستقیم را که در پیام کاربر بعدی آمده ارائه کن. فقط اگر خودِ درخواست تحلیل تصویر باشد، عکس بخواه.':''); const messages=[{role:'system',content:sys+(research?'\nبرای پرسش‌های وابسته به زمان، فقط از نتایج جست‌وجوی پیوست استفاده کن و عدم قطعیت را اعلام کن.':'')}].concat(recent); if(research) messages.push({role:'user',content:'محتوای گردآوری‌شده از وب برای پاسخ به پرسش بالا:\n'+research}); if(searchUnavailable){ const lessonMatch=lastUser.match(/درس\s*([۰-۹0-9]+|اول|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|یازدهم|دوازدهم)/); const ordinalMap={'اول':'1','دوم':'2','سوم':'3','چهارم':'4','پنجم':'5','ششم':'6','هفتم':'7','هشتم':'8','نهم':'9','دهم':'10','یازدهم':'11','دوازدهم':'12'}; const rawLesson=lessonMatch?.[1]||''; const lessonNo=ordinalMap[rawLesson]||rawLesson.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); const hamyarLesson=lessonNo?'\nصفحه مستقیم همیار برای بررسی دستی: https://hamyar.me/'+encodeURIComponent('معنی-درس-'+lessonNo+'-فارسی-ششم')+'/':'\nصفحه پایه ششم همیار: https://hamyar.me/topics/%D9%BE%D8%A7%DB%8C%D9%87-%D8%B4%D8%B4%D9%85/'; messages.push({role:'user',content:'دریافت خودکار صفحه همیار در این اجرا موفق نشد. صادقانه و کوتاه بگو فعلاً نتوانستی محتوای صفحه را بخوانی. لینک مستقیم همیار را ارائه کن؛ لینک گوگل نساز، وانمود نکن محتوا را دیده‌ای و به‌عنوان جایگزین از کاربر عکس درس نخواه. فقط اگر خود کاربر درخواست تحلیل تصویر کرده باشد عکس بخواه.'+hamyarLesson}); } let reply='';
+      if(hamyarSource && hamyarSource.text){
+        // صفحه با روش دریافت قبلی خوانده می‌شود؛ سپس مدل فقط پاسخ مرتبط را از متن پاک‌سازی‌شده استخراج می‌کند.
+        const extracted=this.cleanHamyarContent(hamyarSource.text).replace(/\n{3,}/g,'\n\n').trim().slice(0,12000);
+        const sourceLinks=(hamyarSource.links||[]).filter(Boolean);
+        const sourceOnlyMessages=[
+          {role:'system',content:'تو پاک‌ساز و استخراج‌کننده پاسخ از متن سایت همیار هستی. فقط بر اساس متن منبعی که در اختیار تو گذاشته شده به آخرین سؤال کاربر پاسخ بده. کد HTML، نشانه‌های فنی، منوها، تبلیغات، معرفی سایت، اطلاعات نامرتبط، تکرارها و متن‌های اضافی را کاملاً حذف کن. فقط پاسخ کوتاه، دقیق و مرتبط را به فارسی و با قالب‌بندی خوانا ارائه بده. اگر سؤال معنی واژه‌هاست، فقط واژه‌ها و معنی‌هایی را بیاور که در منبع دیده می‌شوند. اگر پاسخ در متن منبع وجود ندارد، صریح بگو «این پاسخ در متن دریافت‌شده از همیار پیدا نشد» و حدس نزن. متن منبع را کامل یا طولانی بازنشر نکن.'},
+          {role:'user',content:'سؤال دانش‌آموز: '+lastUser+'\n\nمتن دریافت‌شده از صفحه عمومی همیار (ممکن است بخش‌هایی نامرتبط یا اضافی داشته باشد):\n'+extracted+'\n\nفقط پاسخ مرتبط را استخراج کن؛ کل متن صفحه را بازگو نکن.'}
+        ];
+        reply=await aiTextSmart(sourceOnlyMessages,{max_tokens:850});
+        if(!reply || !String(reply).trim()) reply='متن همیار دریافت شد، اما پاسخ مرتبط از آن استخراج نشد. لطفاً سؤال را دقیق‌تر بنویس.';
+        if(sourceLinks.length) reply+='\n\n**منبع:** '+sourceLinks.join(' | ');
+      }else if(searchUnavailable){
+        reply='فعلاً دریافت صفحه همیار ممکن نشد. لطفاً چند لحظه دیگر دوباره امتحان کن.';
+      }else{
+        reply=await aiTextSmart(messages,{max_tokens:900});
+      }
+      typing.remove(); s.messages.push({role:'assistant',content:reply}); s.updated=Date.now(); this.save(); this.appendMessage({role:'assistant',content:reply},s.messages.length-1); if(this.speakReplies) await this.speak(reply); }
     catch(e){ typing.remove(); const raw=(e && e.message) ? e.message : ''; const networkFailure=(navigator.onLine===false || e?.name==='AbortError' || e instanceof TypeError || /fetch|network|networkerror|failed to fetch|اتصال|ارتباط|زمان انتظار|جست.?وجوی وب در دسترس/i.test(raw)); const friendly=networkFailure?'متأسفم، اتصال اینترنت ناپایدار است. لطفاً به جایی با اینترنت قوی‌تر برو و دوباره امتحان کن.':(raw||'متأسفم، سرویس فعلاً پاسخگو نیست. کمی بعد دوباره امتحان کن.'); s.messages.push({role:'assistant',content:friendly}); this.save(); this.appendMessage({role:'assistant',content:friendly},s.messages.length-1); if(this.speakReplies) await this.speak(friendly); } finally{ this.sending=false; $('#chatStatus').textContent = window.__lastService ? ('پاسخ از سرویس: ' + window.__lastService) : ''; } }
 };
 /* ============ TTS واقعی از API؛ بدون speechSynthesis و بدون صدای داخلی مرورگر ============ */
