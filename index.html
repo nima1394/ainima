@@ -268,7 +268,26 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(105,124,255,.13),transp
 
 
 .app-version{position:fixed;bottom:2px;left:10px;z-index:10001;font-size:10px;line-height:1.4;color:var(--text-muted);opacity:.78;pointer-events:none;padding:2px 7px;border-radius:8px;background:rgba(15,23,42,.28)}
+
+/* رابط خوش‌آمدگویی و تشخیص خودکار چیدمان دستگاه */
+.chat-welcome{width:min(100%,680px);margin:auto;text-align:center;padding:34px 22px 42px;animation:welcomeIn .45s ease both}
+.chat-welcome-mark{width:68px;height:68px;margin:0 auto 20px;border-radius:24px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,rgba(139,156,255,.22),rgba(109,125,245,.08));border:1px solid var(--border);box-shadow:0 12px 38px rgba(109,125,245,.12)}
+.chat-welcome h1{font-size:clamp(21px,3vw,29px);font-weight:750;letter-spacing:-.5px;margin-bottom:10px;background:linear-gradient(110deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chat-welcome p{font-size:clamp(13px,1.5vw,15px);line-height:2;color:var(--text-dim);max-width:560px;margin:0 auto}
+.chat-input-area{position:relative;z-index:2;flex-shrink:0}
+.chat-input-wrap{min-height:54px}
+.chat-input::placeholder{color:var(--text-muted)}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+html[data-device="mobile"] .chat-layout{width:100%;max-width:none}
+html[data-device="mobile"] .chat-input-area{margin-inline:0}
+html[data-device="desktop"] .chat-layout{max-width:940px}
+html[data-device="desktop"] .chat-input-area{margin-inline:0}
+@media(max-width:480px){.chat-welcome{padding:24px 10px 30px}.chat-welcome-mark{width:58px;height:58px;border-radius:20px;margin-bottom:16px}.chat-input-wrap{gap:5px;padding:3px}.btn-icon{width:38px;height:38px;border-radius:13px}.chat-input{font-size:16px}}
+
 @media(max-width:760px){.app-version{bottom:1px;left:7px;font-size:9px}}
+
+/* Free local browser video rendering in-chat */
+.video-gen-card{margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:18px;background:var(--surface,rgba(127,127,127,.06));max-width:min(760px,100%)}.video-gen-card .vg-title{font-weight:700;margin-bottom:8px}.video-gen-card .vg-status{font-size:13px;color:var(--text-muted);margin:8px 0}.video-gen-card video{display:block;width:100%;max-height:440px;background:#080808;border-radius:12px;margin-top:10px}.video-gen-card .vg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.video-gen-card .vg-actions a,.video-gen-card .vg-actions button{padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);text-decoration:none;cursor:pointer}.video-gen-card .vg-bar{height:6px;border-radius:9px;background:var(--border);overflow:hidden}.video-gen-card .vg-bar span{display:block;height:100%;width:5%;background:var(--accent,#6d5dfc);transition:width .3s}
 </style>
 </head>
 <body>
@@ -318,11 +337,11 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(105,124,255,.13),transp
     </section>
     <section class="panel active" id="panel-companion">
       <div class="panel-header"><div class="panel-icon">💬</div><div><h1>همصحبت</h1><p>فارسی بنویس، مستقیم جواب می‌گیری.</p></div></div>
-      <div class="chat-layout"><aside class="chat-sessions"><div class="chat-sessions-header"><button class="btn btn-primary" id="chatNew" style="flex:1;padding:8px">+ مکالمه جدید</button></div><div class="chat-sessions-list" id="chatSessions"></div></aside><div class="chat-main"><div class="chat-header"><div class="chat-brand"><span class="brand-icon">🤖</span><div><strong>چتی بات</strong><small id="activeModeLabel">گفت‌وگوی هوشمند</small></div></div><select id="chatPersonality"><option value="general">🤖 عمومی</option><option value="programmer">👨💻 برنامهنویس</option><option value="teacher">👨🏫 معلم</option><option value="poet">✍ شاعر</option></select><div style="flex:1"></div><button class="btn btn-ghost" id="chatPriceSearch" title="جست‌وجوی قیمت‌ها" aria-label="جست‌وجوی قیمت‌ها">🔎 قیمت‌ها</button><button class="btn btn-ghost" id="chatWebSearch" title="جست‌وجوی وب و بررسی منابع" aria-label="جست‌وجوی وب">🌐 جست‌وجوی وب</button><button class="btn btn-ghost" id="chatVoiceMode" title="حالت صوتی">🎙 حالت صوتی</button><button class="btn btn-ghost" id="chatSpeakToggle" aria-pressed="false" title="پاسخ صوتی">🔊 پاسخ صوتی: خاموش</button><button class="btn btn-ghost" id="chatClear">🗑</button></div><div class="chat-messages" id="chatMessages"><div class="chat-empty"><div>پیام جدیدی بنویسید.</div></div></div><div class="chat-input-area"><div class="chat-input-wrap"><textarea class="chat-input" id="chatInput" placeholder="پیام..." rows="1"></textarea><button class="btn-icon" id="chatMic" title="تبدیل گفتار به متن با Whisper هوش مصنوعی">🎤</button><button class="btn-icon" id="chatRecord" title="ضبط صدا و تبدیل به متن با Whisper هوش مصنوعی">⏺</button><button class="btn-icon" id="chatAudioFile" title="انتخاب فایل صوتی برای تبدیل به متن">📎</button><input type="file" id="chatAudioUpload" accept=".mp3,.wav,.ogg,.m4a,audio/mpeg,audio/wav,audio/ogg,audio/mp4" hidden><button class="btn-icon send-button" id="chatSend" title="ارسال پیام">➤</button></div><div class="chat-input-footer"><span id="chatStatus">🎙 ضبط یا بارگذاری صدا برای تبدیل به متن</span><span>Enter برای ارسال · Shift+Enter برای خط جدید</span></div></div></div></div>
+      <div class="chat-layout"><aside class="chat-sessions"><div class="chat-sessions-header"><button class="btn btn-primary" id="chatNew" style="flex:1;padding:8px">+ مکالمه جدید</button></div><div class="chat-sessions-list" id="chatSessions"></div></aside><div class="chat-main"><div class="chat-header"><div class="chat-brand"><span class="brand-icon">🤖</span><div><strong>چتی بات</strong><small id="activeModeLabel">گفت‌وگوی هوشمند</small></div></div><select id="chatPersonality"><option value="general">🤖 عمومی</option><option value="programmer">👨💻 برنامهنویس</option><option value="teacher">👨🏫 معلم</option><option value="poet">✍ شاعر</option></select><div style="flex:1"></div><button class="btn btn-ghost" id="chatPriceSearch" title="جست‌وجوی قیمت‌ها" aria-label="جست‌وجوی قیمت‌ها">🔎 قیمت‌ها</button><button class="btn btn-ghost" id="chatWebSearch" title="جست‌وجوی وب و بررسی منابع" aria-label="جست‌وجوی وب">🌐 جست‌وجوی وب</button><button class="btn btn-ghost" id="chatVoiceMode" title="حالت صوتی">🎙 حالت صوتی</button><button class="btn btn-ghost" id="chatSpeakToggle" aria-pressed="false" title="پاسخ صوتی">🔊 پاسخ صوتی: خاموش</button><button class="btn btn-ghost" id="chatClear">🗑</button></div><div class="chat-messages" id="chatMessages"><div class="chat-empty"><div>پیام جدیدی بنویسید.</div></div></div><div class="chat-input-area"><div class="chat-input-wrap"><textarea class="chat-input" id="chatInput" placeholder="پیام..." rows="1"></textarea><button class="btn-icon" id="chatImageBtn" title="ارسال عکس برای تحلیل متن و تصویر">🖼️</button><input type="file" id="chatImageUpload" accept="image/*" hidden><button class="btn-icon" id="chatMic" title="تبدیل گفتار به متن با Whisper هوش مصنوعی">🎤</button><button class="btn-icon" id="chatRecord" title="ضبط صدا و تبدیل به متن با Whisper هوش مصنوعی">⏺</button><button class="btn-icon" id="chatAudioFile" title="انتخاب فایل صوتی برای تبدیل به متن">📎</button><input type="file" id="chatAudioUpload" accept=".mp3,.wav,.ogg,.m4a,audio/mpeg,audio/wav,audio/ogg,audio/mp4" hidden><button class="btn-icon send-button" id="chatSend" title="ارسال پیام">➤</button></div><div class="chat-input-footer"><span id="chatStatus">🎙 ضبط یا بارگذاری صدا برای تبدیل به متن</span><span>Enter برای ارسال · Shift+Enter برای خط جدید</span></div></div></div></div>
     </section>
     <section class="panel" id="panel-voice">
       <div class="panel-header"><div class="panel-icon">🎙</div><div><h1>گفتوگوی صوتی</h1><p>تایپ کنید یا صحبت کنید؛ پاسخ را بشنوید.</p></div></div>
-      <div class="voice-layout"><div class="voice-main"><div class="voice-orb" id="voiceOrb">🎙</div><div class="voice-status-text" id="voiceStatus">روی دایره کلیک کنید یا تایپ کنید.</div><div class="voice-wave" id="voiceWave"><span></span><span></span><span></span><span></span><span></span></div><div class="voice-transcript" id="voiceTranscript"><div style="color:var(--text-muted);text-align:center;padding:20px">مکالمه اینجا نمایش داده میشود...</div></div><div class="voice-controls"><button class="btn btn-secondary" id="voiceClear">🗑 پاک کردن</button><button class="btn btn-secondary" id="voiceStop">⏹ توقف</button></div><div style="width:100%;max-width:600px;display:flex;gap:6px;z-index:1"><input type="text" id="voiceTextInput" placeholder="یا اینجا تایپ کنید..." style="flex:1;padding:10px 14px;border-radius:20px"><button class="btn btn-primary" id="voiceTextSend" style="border-radius:20px">➤</button></div></div><div class="voice-side"><div class="card"><div class="card-title">🎭 شخصیت</div><div class="chips" id="voicePersonalities"><div class="chip active" data-personality="general">🤖 عمومی</div><div class="chip" data-personality="programmer">👨💻 برنامهنویس</div><div class="chip" data-personality="teacher">👨🏫 معلم</div><div class="chip" data-personality="poet">✍ شاعر</div></div></div><div class="card"><div class="card-title">⚙ موتور تولید صدا</div><div class="field"><label class="field-label">موتور تبدیل متن به صدا</label><input type="text" value="Tiny-Ava v2 فارسی — موتور سریع هوش مصنوعی بدون کلید" readonly></div><div class="field"><label class="field-label">صدای گوینده</label><select id="voiceSelect"><option value="mana">مانا · صدای طبیعی فارسی</option><option value="parisa">پریسا · صدای فارسی</option></select></div><div class="field"><label class="field-label">سرعت پخش</label><input type="range" id="voiceRate" min="0.7" max="1.3" step="0.1" value="1" style="width:100%"></div><p style="font-size:11px;color:var(--text-muted);line-height:1.7">صدای فارسی با مدل Tiny-Ava v2 و مبدل آوایی فارسی در مرورگر تولید می‌شود. نیازی به کلید API یا سرور نیست. فایل‌های مدل در اولین بارگیری دریافت و در Cache مرورگر ذخیره می‌شوند؛ دفعات بعد از حافظه محلی بارگذاری خواهند شد. از صدای داخلی مرورگر استفاده نمی‌شود.</p><div class="setting-item" style="border:none;padding:8px 0"><div><h4>حالت خودکار</h4></div><div class="switch" id="voiceAuto"></div></div></div></div></div>
+      <div class="voice-layout"><div class="voice-main"><div class="voice-orb" id="voiceOrb">🎙</div><div class="voice-status-text" id="voiceStatus">روی دایره کلیک کنید یا تایپ کنید.</div><div class="voice-wave" id="voiceWave"><span></span><span></span><span></span><span></span><span></span></div><div class="voice-transcript" id="voiceTranscript"><div style="color:var(--text-muted);text-align:center;padding:20px">مکالمه اینجا نمایش داده میشود...</div></div><div class="voice-controls"><button class="btn btn-secondary" id="voiceClear">🗑 پاک کردن</button><button class="btn btn-secondary" id="voiceStop">⏹ توقف</button></div><div style="width:100%;max-width:600px;display:flex;gap:6px;z-index:1"><input type="text" id="voiceTextInput" placeholder="یا اینجا تایپ کنید..." style="flex:1;padding:10px 14px;border-radius:20px"><button class="btn btn-primary" id="voiceTextSend" style="border-radius:20px">➤</button></div></div><div class="voice-side"><div class="card"><div class="card-title">🎭 شخصیت</div><div class="chips" id="voicePersonalities"><div class="chip active" data-personality="general">🤖 عمومی</div><div class="chip" data-personality="programmer">👨💻 برنامهنویس</div><div class="chip" data-personality="teacher">👨🏫 معلم</div><div class="chip" data-personality="poet">✍ شاعر</div></div></div><div class="card"><div class="card-title">⚙ موتور تولید صدا</div><div class="field"><label class="field-label">موتور تبدیل متن به صدا</label><input type="text" value="Tiny-Ava v2 فارسی — موتور سریع هوش مصنوعی بدون کلید" readonly></div><div class="field"><label class="field-label">صدای گوینده</label><select id="voiceSelect"><option value="mana">مانا · صدای طبیعی فارسی</option><option value="parisa">پریسا · صدای فارسی</option></select></div><div class="field"><label class="field-label">سرعت پخش</label><input type="range" id="voiceRate" min="0.7" max="1.3" step="0.1" value="1.3" style="width:100%"></div><p style="font-size:11px;color:var(--text-muted);line-height:1.7">صدای فارسی با مدل Tiny-Ava v2 و مبدل آوایی فارسی در مرورگر تولید می‌شود. نیازی به کلید API یا سرور نیست. فایل‌های مدل در اولین بارگیری دریافت و در Cache مرورگر ذخیره می‌شوند؛ دفعات بعد از حافظه محلی بارگذاری خواهند شد. از صدای داخلی مرورگر استفاده نمی‌شود.</p><div class="setting-item" style="border:none;padding:8px 0"><div><h4>حالت خودکار</h4></div><div class="switch" id="voiceAuto"></div></div></div></div></div>
     </section>
     <section class="panel" id="panel-seer">
       <div class="panel-header"><div class="panel-icon">🔍</div><div><h1>بینا</h1><p>تحلیل تصویر.</p></div></div>
@@ -361,7 +380,7 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(105,124,255,.13),transp
  <div class="boot-status" id="bootProgressStatus">آماده‌سازی سرویس صدای آنلاین</div>
  <button id="voiceBootRetry" type="button">تلاش دوباره</button></div>
 </div>
-<div class="app-version" aria-label="نسخه برنامه">نسخه 1.7.3</div>
+<div class="app-version" aria-label="نسخه برنامه">نسخه 1.12.0</div>
 <div class="modal-backdrop" id="modal"><div class="modal-content"><button class="modal-close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
 <div class="price-search-backdrop" id="priceSearchBackdrop" role="dialog" aria-modal="true" aria-labelledby="priceSearchTitle">
  <div class="price-search-dialog">
@@ -401,14 +420,14 @@ const __polliModel = 'openai/gpt-5.4-nano';
 async function aiText(messages, { max_tokens = 1500 } = {}) {
   let lastErr = null;
   // Pollinations Chat Completions؛ کلید در شروع صفحه یک‌بار از بیت‌ها بازسازی می‌شود.
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     if (navigator.onLine === false) {
       const st=$('#chatStatus'); if(st) st.textContent='📡 اینترنت قطع است؛ منتظر اتصال می‌مانم...';
-      await __sleep(Math.min(5000 * (attempt + 1), 15000));
-      if (navigator.onLine === false && attempt < 2) continue;
+      if (attempt === 0) continue;
+      throw new Error('اتصال اینترنت قطع است. پس از وصل شدن دوباره پیام بده.');
     }
     const ctrl = new AbortController();
-    const tm = setTimeout(() => ctrl.abort(), 35000);
+    const tm = setTimeout(() => ctrl.abort(), 22000);
     try {
       const res = await fetch('https://gen.pollinations.ai/v1/chat/completions', {
         method: 'POST',
@@ -419,9 +438,9 @@ async function aiText(messages, { max_tokens = 1500 } = {}) {
       });
       if (res.status === 429 || res.status === 502 || res.status === 503 || res.status === 504) {
         const retry = Number(res.headers.get('Retry-After'));
-        const wait = Number.isFinite(retry) && retry > 0 ? Math.min(retry * 1000, 8000) : Math.min(1200 * (2 ** attempt), 5000);
+        const wait = Number.isFinite(retry) && retry > 0 ? Math.min(retry * 1000, 2500) : 700;
         lastErr = new Error('سرویس موقتاً شلوغ است');
-        if (attempt < 2) { const st=$('#chatStatus'); if(st) st.textContent=`⏳ سرویس شلوغ است؛ ${Math.ceil(wait/1000)} ثانیه دیگر دوباره تلاش می‌کنم...`; await __sleep(wait); continue; }
+        if (attempt < 1) { const st=$('#chatStatus'); if(st) st.textContent='⏳ سرویس مشغول است؛ یک بار سریع‌تر تلاش می‌کنم...'; await __sleep(wait); continue; }
         throw new Error('سرویس فعلاً پاسخگو نیست. کمی بعد دوباره تلاش کن.');
       }
       if (!res.ok) {
@@ -435,8 +454,8 @@ async function aiText(messages, { max_tokens = 1500 } = {}) {
       return txt.trim();
     } catch (e) {
       lastErr = e;
-      if (attempt < 2 && (e.name === 'AbortError' || !/خطای سرویس \(|401|403|402|400/.test(e.message || ''))) {
-        const wait = Math.min(1200 * (2 ** attempt), 5000);
+      if (attempt < 1 && (e.name === 'AbortError' || !/خطای سرویس \(|401|403|402|400/.test(e.message || ''))) {
+        const wait = 500;
         const st=$('#chatStatus'); if(st) st.textContent = e.name === 'AbortError' ? '⏳ پاسخ دیر شد؛ دوباره تلاش می‌کنم...' : '📡 ارتباط ناپایدار است؛ تلاش مجدد...';
         await __sleep(wait); continue;
       }
@@ -448,8 +467,19 @@ async function aiText(messages, { max_tokens = 1500 } = {}) {
   throw lastErr || new Error('Pollinations پاسخ نداد.');
 }
 async function aiVision(imageBase64, prompt) {
-  // Vision به POST نیاز دارد و طبق خواسته تو حذف شد — فقط GET داریم
-  throw new Error('تحلیل تصویر غیرفعال است (فقط Pollinations Text GET فعال است).');
+  if(!imageBase64) throw new Error('تصویری برای تحلیل دریافت نشد.');
+  const dataUrl=String(imageBase64).startsWith('data:')?String(imageBase64):'data:image/jpeg;base64,'+imageBase64;
+  const res=await fetch('https://gen.pollinations.ai/v1/chat/completions',{
+    method:'POST',headers:{'Authorization':'Bearer '+__polliApiKey,'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({model:__polliModel,messages:[{role:'user',content:[
+      {type:'text',text:String(prompt||'این تصویر را دقیق و خلاصه توصیف کن. پاسخ فارسی بده.')},
+      {type:'image_url',image_url:{url:dataUrl}}
+    ]}],max_tokens:700,stream:false}),cache:'no-store'
+  });
+  if(!res.ok){let detail='';try{const j=await res.json();detail=j.error?.message||j.message||'';}catch{}throw new Error(detail||'سرویس تحلیل تصویر پاسخ نداد ('+res.status+').');}
+  const data=await res.json(),out=data.choices?.[0]?.message?.content;
+  if(typeof out!=='string'||!out.trim())throw new Error('پاسخ تحلیل تصویر خالی بود.');
+  return out.trim();
 }
 // ترجمه حذف شد: علت اصلی کندی بود (۲ درخواست اضافه برای هر پیام). متن فارسی مستقیم به سرویس می‌رود.
 async function aiTranslate(text, toLang) { return text; }
@@ -475,6 +505,80 @@ const IMAGE_PROVIDERS = [
 function aiImageWithFallback(prompt,{model='flux',size=1024,seed}={}){ return new Promise((resolve,reject)=>{ let idx=0; const tryNext=()=>{ if(idx>=IMAGE_PROVIDERS.length){reject(new Error('سرویس تصویر ناموفق'));return;} const svc=IMAGE_PROVIDERS[idx++]; const url=svc.build(prompt,{model,size,seed}); const img=new Image(); const timer=setTimeout(()=>{img.onload=null;img.onerror=null;img.src='';tryNext();},18000); img.onload=()=>{clearTimeout(timer);resolve({url,img,provider:svc.name});}; img.onerror=()=>{clearTimeout(timer);tryNext();}; img.src=url; }; tryNext(); }); }
 function fileToBase64(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=rej; r.readAsDataURL(file); }); }
 function fileToDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }); }
+/* ============ تولید ویدئو از متن در همان چت ============ */
+async function createChatVideo(userText){
+  const box=$('#chatMessages');
+  const card=document.createElement('div'); card.className='video-gen-card';
+  card.innerHTML='<div class="vg-title">🎬 استودیوی رایگان ساخت ویدئو</div><div class="vg-status">در حال ساخت یک کلیپ متحرک در همین مرورگر؛ بدون API پولی…</div><div class="vg-bar"><span></span></div>';
+  box.appendChild(card); box.scrollTop=box.scrollHeight;
+  const status=card.querySelector('.vg-status'),bar=card.querySelector('.vg-bar span');
+  const update=(pct,msg)=>{bar.style.width=Math.max(3,Math.min(100,pct))+'%';status.textContent=msg;box.scrollTop=box.scrollHeight;};
+  let narration=String(userText||'').trim();
+  try{
+    update(12,'🧠 در حال تبدیل درخواست به سناریوی کوتاه…');
+    const canvas=document.createElement('canvas');
+    canvas.width=1280; canvas.height=720;
+    canvas.style.cssText='display:block;width:100%;max-height:440px;border-radius:12px;background:#080d1c;margin-top:10px';
+    const ctx=canvas.getContext('2d');
+    if(!ctx) throw new Error('مرورگر امکان ساخت ویدئو را ندارد.');
+    const title=(narration.replace(/[.!؟،,:؛]/g,' ').trim().split(/\s+/).slice(0,8).join(' ')||'یک داستان تازه');
+    const words=['نورپردازی سینمایی','حرکت نرم دوربین','ذرات و افکت‌های متحرک','عنوان‌بندی پویا'];
+    const particles=Array.from({length:95},(_,i)=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:1+Math.random()*3,v:.25+Math.random()*1.5,p:Math.random()*6.28}));
+    let frame=0,raf=0,recorder=null,chunks=[],stream=null;
+    const duration=9, fps=24, total=duration*fps;
+    function draw(){
+      const w=canvas.width,h=canvas.height,t=frame/fps;
+      const g=ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,'#08152f');g.addColorStop(.5,'#30215e');g.addColorStop(1,'#071c2b');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      const glow=ctx.createRadialGradient(w*(.25+.5*(.5+.5*Math.sin(t*.45))),h*.42,5,w*.5,h*.5,600);
+      glow.addColorStop(0,'rgba(73,190,255,.30)');glow.addColorStop(1,'rgba(73,190,255,0)');
+      ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+      particles.forEach((p,i)=>{p.y-=p.v;p.x+=Math.sin(t+p.p)*.45;if(p.y<0)p.y=h;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(210,230,255,'+(.2+.55*(.5+.5*Math.sin(t*2+p.p)))+')';ctx.fill();});
+      // لایه‌های نوری و خطوط متحرک برای حس حرکت دوربین
+      ctx.save();ctx.translate(w/2,h/2);ctx.rotate(Math.sin(t*.35)*.025);
+      for(let k=0;k<5;k++){ctx.strokeStyle='rgba(130,180,255,'+(0.12-k*.015)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,180+k*95,65+k*42,Math.sin(t*.25+k)*.12,0,Math.PI*2);ctx.stroke();}
+      ctx.restore();
+      const enter=Math.min(1,t/.9),leave=Math.min(1,(duration-t)/.8),alpha=Math.max(0,Math.min(enter,leave));
+      ctx.textAlign='center';ctx.direction='rtl';
+      ctx.shadowColor='rgba(0,0,0,.65)';ctx.shadowBlur=24;
+      ctx.fillStyle='rgba(255,255,255,'+alpha+')';
+      ctx.font='bold 54px Tahoma, sans-serif';
+      const lines=[];let line='';
+      for(const word of title.split(' ')){const test=line?line+' '+word:word;if(ctx.measureText(test).width>980&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);
+      lines.slice(0,3).forEach((ln,i)=>ctx.fillText(ln,w/2,h*.43+i*70));
+      ctx.shadowBlur=0;ctx.font='24px Tahoma, sans-serif';ctx.fillStyle='rgba(195,218,255,'+alpha*.9+')';
+      ctx.fillText('یک کلیپ ساخته‌شده در مرورگر شما',w/2,h*.72);
+      ctx.fillStyle='rgba(255,255,255,.65)';ctx.font='16px Arial';ctx.direction='ltr';ctx.fillText('CHATTY • '+String(Math.ceil(t)).padStart(2,'0')+'s',w/2,h-34);
+      // نوار پیشرفت پایین قاب
+      ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(0,h-8,w,8);ctx.fillStyle='#8b9cff';ctx.fillRect(0,h-8,w*Math.min(1,frame/total),8);
+    }
+    const mimeCandidates=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+    const mimeType=mimeCandidates.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+    if(!mimeType) throw new Error('ضبط ویدئو در این مرورگر پشتیبانی نمی‌شود. لطفاً از Chrome یا Edge استفاده کن.');
+    stream=canvas.captureStream(fps);
+    recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:3500000});
+    const finished=new Promise((resolve,reject)=>{recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};recorder.onstop=()=>resolve(new Blob(chunks,{type:mimeType}));recorder.onerror=()=>reject(new Error('ضبط ویدئو ناموفق شد.'));});
+    recorder.start(250);
+    update(25,'🎥 در حال رندر صحنه‌ها و افکت‌های متحرک…');
+    await new Promise(resolve=>{
+      const tick=()=>{draw();frame++;if(frame%24===0)update(25+Math.round(frame/total*62),'🎞️ در حال ساخت فریم '+frame+' از '+total+'…');if(frame>=total){recorder.stop();resolve();}else raf=requestAnimationFrame(tick);};
+      tick();
+    });
+    const blob=await finished;stream.getTracks().forEach(track=>track.stop());
+    const videoUrl=URL.createObjectURL(blob);
+    update(100,'کلیپ آماده شد. این نسخه کاملاً محلی و بدون هزینهٔ API ساخته شده است.');
+    const player=document.createElement('video');player.controls=true;player.playsInline=true;player.preload='metadata';player.src=videoUrl;player.poster='';
+    const actions=document.createElement('div');actions.className='vg-actions';
+    const download=document.createElement('a');download.href=videoUrl;download.download='chaty-free-video.webm';download.textContent='⬇️ ذخیره ویدئو (WebM)';download.target='_blank';download.rel='noopener';
+    const voice=document.createElement('button');voice.type='button';voice.textContent='🔊 پخش گویندگی فارسی';voice.onclick=()=>{if(window.CustomTTS){CustomTTS.unlock();CustomTTS.speak(narration,{rate:1.2}).catch(()=>toast('پخش صدای فارسی انجام نشد.','error'));}else toast('موتور صدای فارسی در دسترس نیست.','error');};
+    actions.append(download,voice);card.appendChild(player);card.appendChild(actions);
+    const note=document.createElement('div');note.className='vg-status';note.textContent='این حالت رایگان، انیمیشن سینمایی و افکت‌های گرافیکی را داخل مرورگر رندر می‌کند؛ تولید ویدئوی فوتورئال هوش مصنوعی یا صدای ادغام‌شده در فایل انجام نمی‌دهد. گویندگی فارسی جداگانه پخش می‌شود.';card.appendChild(note);
+    if(window.Companion?.speakReplies&&window.CustomTTS){setTimeout(()=>{CustomTTS.unlock();CustomTTS.speak(narration,{rate:1.2}).catch(()=>{});},250);}
+    box.scrollTop=box.scrollHeight;
+  }catch(e){status.textContent='❌ '+(e.message||'ساخت کلیپ ناموفق بود.');bar.style.width='100%';bar.style.background='#d9534f';}
+}
+
 /* ============ ناوبری و مودال و گالری ============ */
 let __panelHistory=['companion'];
 function go(panel, opts={}){
@@ -526,15 +630,30 @@ const IDENTITY_PROMPT='تو دستیار تو هستی. هر وقت پرسیدن
 const PERSONALITIES={ general: IDENTITY_PROMPT+' تو یک دستیار هوشمند، مفید و مودب هستی. پاسخها را به فارسی روان و کوتاه بده.', programmer:'تو یک برنامهنویس ارشد هستی. کد تمیز و قابل اجرا با توضیح کوتاه بده.', teacher:'تو یک معلم صبور هستی. مفاهیم را ساده توضیح بده.', poet:'تو یک شاعر فارسیزبان هستی. با زبان ادبی صحبت کن.' };
 
 const NestSpeechToText={
- recorder:null,stream:null,chunks:[],recording:false,
+ recorder:null,stream:null,chunks:[],recording:false,recognition:null,nativeListening:false,
  init(){const b=$('#chatRecord'),pick=$('#chatAudioFile'),file=$('#chatAudioUpload');if(b)b.onclick=()=>this.toggleRecord();if(pick&&file){pick.onclick=()=>file.click();file.onchange=()=>{const f=file.files?.[0];if(f)this.transcribe(f);file.value='';};}},
+ async toggleFastDictation(){
+   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!SR){this.toggleRecord();return;}
+   if(this.nativeListening){this.recognition?.stop();return;}
+   try{
+     const r=new SR();this.recognition=r;r.lang='fa-IR';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+     let finalText='';this.nativeListening=true;const b=$('#chatMic');b.textContent='⏹';b.classList.add('listening');$('#chatStatus').textContent='🎤 تشخیص سریع گفتار فارسی…';
+     r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0]?.transcript||'';if(e.results[i].isFinal)finalText+=t+' ';else interim+=t;}const input=$('#chatInput');input.value=(input.dataset.dictationBase||'')+finalText+interim;input.dispatchEvent(new Event('input'));};
+     r.onerror=()=>{this.nativeListening=false;this.cleanupNative();$('#chatStatus').textContent='تشخیص‌گر مرورگر در دسترس نبود؛ برای فایل صوتی از ضبط محلی استفاده کن.';};
+     r.onend=()=>{this.nativeListening=false;this.cleanupNative();const input=$('#chatInput');input.value=(input.dataset.dictationBase||'')+finalText.trim();delete input.dataset.dictationBase;input.dispatchEvent(new Event('input'));$('#chatStatus').textContent=finalText.trim()?'✅ گفتار به متن انجام شد.':'تشخیص گفتار پایان یافت.';};
+     $('#chatInput').dataset.dictationBase=$('#chatInput').value.trim()?$('#chatInput').value.trim()+' ':'';
+     r.start();
+   }catch(e){this.nativeListening=false;this.cleanupNative();this.toggleRecord();}
+ },
+ cleanupNative(){const b=$('#chatMic');if(b){b.textContent='🎤';b.classList.remove('listening');}},
  async toggleRecord(){if(this.recording){this.recorder?.stop();return;}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('ضبط صدا در این مرورگر پشتیبانی نمی‌شود.','warn');return;}try{const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x));this.stream=await navigator.mediaDevices.getUserMedia({audio:true});this.chunks=[];this.recorder=new MediaRecorder(this.stream,mime?{mimeType:mime}:undefined);this.recorder.ondataavailable=e=>{if(e.data?.size)this.chunks.push(e.data);};this.recorder.onstop=()=>{const type=this.recorder?.mimeType||'audio/webm';const blob=new Blob(this.chunks,{type});this.cleanup();if(blob.size)this.transcribe(blob);};this.recorder.start();this.recording=true;const b=$('#chatRecord');b.textContent='⏹';b.classList.add('listening');$('#chatStatus').textContent='🔴 در حال ضبط... برای پایان دوباره روی دکمه ضبط بزن.';}catch(e){this.cleanup();toast('دسترسی میکروفون داده نشد یا ضبط ممکن نیست.','error');}},
  cleanup(){this.recording=false;this.stream?.getTracks().forEach(t=>t.stop());this.stream=null;const b=$('#chatRecord');if(b){b.textContent='⏺';b.classList.remove('listening');}},
  async transcribe(file){const status=$('#chatStatus');const buttons=[$('#chatRecord'),$('#chatAudioFile')];buttons.forEach(b=>{if(b)b.disabled=true;});if(status)status.textContent='⏳ در حال تبدیل صوت به متن با موتور هوش مصنوعی محلی...';try{if(!file||!file.size)throw new Error('فایل صوتی خالی است.');const transcript=await CustomSTT.transcribe(file);if(!transcript)throw new Error('گفتاری در فایل تشخیص داده نشد.');const input=$('#chatInput');input.value=(input.value.trim()?input.value.trim()+' ':'')+transcript;input.dispatchEvent(new Event('input'));input.focus();if(status)status.textContent='✅ متن استخراج شد؛ می‌توانی ویرایشش کنی و ارسال کنی.';toast('تبدیل صدا به متن انجام شد.','success');}catch(e){console.error('Local STT:',e);if(status)status.textContent='❌ '+(e.message||'تبدیل صدا ناموفق بود.');toast(e.message||'تبدیل صدا ناموفق بود.','error',6500);}finally{buttons.forEach(b=>{if(b)b.disabled=false;});}},
 };
-const Companion={ sessions:[], currentId:null, sending:false,
+const Companion={ sessions:[], currentId:null, sending:false, pendingImage:null, waitSpeech:false,
   init(){ this.sessions=store.get('chat_sessions',[]); this.currentId=store.get('chat_current',null); if(!this.sessions.length) this.newSession(); if(!this.sessions.find(s=>s.id===this.currentId)) this.currentId=this.sessions[0].id; this.renderSessions(); this.loadSession(this.currentId);
-    $('#chatNew').onclick=()=>this.newSession(); $('#chatSend').onclick=()=>{CustomTTS.unlock();this.send();};
+    $('#chatNew').onclick=()=>this.newSession(); $('#chatSend').onclick=()=>{CustomTTS.unlock();this.send();}; const imageBtn=$('#chatImageBtn'),imageInput=$('#chatImageUpload'); if(imageBtn&&imageInput){imageBtn.onclick=()=>imageInput.click();imageInput.onchange=async()=>{const f=imageInput.files?.[0];imageInput.value='';if(!f)return;if(!f.type.startsWith('image/')){toast('لطفاً فایل تصویری انتخاب کن.','error');return;}if(f.size>12*1024*1024){toast('حجم عکس باید کمتر از ۱۲ مگابایت باشد.','error');return;}try{const data=await fileToBase64(f);this.pendingImage={dataUrl:'data:'+f.type+';base64,'+data,name:f.name};$('#chatStatus').textContent='🖼️ عکس آماده ارسال است؛ سؤال را بنویس و ارسال کن.';imageBtn.textContent='🖼️✓';toast('عکس پیوست شد.','success');}catch(e){toast('خواندن عکس ناموفق بود.','error');}};}
     $('#chatVoiceMode').onclick=()=>go('voice');
     const webBtn=$('#chatWebSearch'); if(webBtn) webBtn.onclick=()=>{ const q=prompt('چه موضوعی را در وب جست‌وجو کنم؟'); if(q&&q.trim()){ const input=$('#chatInput'); input.value='در وب جست‌وجو کن و با ذکر لینک منابع خلاصه کن: '+q.trim(); this.send(); } };
     this.speakReplies=store.get('chat_speak_replies_v2',true); this.updateSpeakButton();
@@ -545,8 +664,8 @@ const Companion={ sessions:[], currentId:null, sending:false,
     $('#chatPersonality').onchange=e=>{ const s=this.sessions.find(x=>x.id===this.currentId); if(s){ s.personality=e.target.value; this.save(); } };
     $('#chatClear').onclick=()=>{ const s=this.sessions.find(x=>x.id===this.currentId); if(!s)return; if(!confirm('پاک شود؟'))return; s.messages=[]; s.updated=Date.now(); this.save(); this.loadSession(this.currentId); }; },
   updateSpeakButton(){ const b=$('#chatSpeakToggle'); if(!b)return; b.textContent=this.speakReplies?'🔊 پاسخ صوتی: روشن':'🔊 پاسخ صوتی: خاموش'; b.setAttribute('aria-pressed',String(!!this.speakReplies)); },
-  setupDictation(){ const b=$('#chatMic'); if(!b)return; b.title='تبدیل گفتار به متن با موتور هوش مصنوعی'; b.onclick=()=>NestSpeechToText.toggleRecord(); },
-  routeRequest(text){ const t=text.toLowerCase(); const imageIntent=/(عکس|تصویر|نقاشی|پوستر|لوگو).*(بساز|تولید|ایجاد|درست کن)|(بساز|تولید|ایجاد|درست کن).*(عکس|تصویر|نقاشی|پوستر|لوگو)/.test(t); if(imageIntent){go('painter');$('#painterPrompt').value=text.replace(/^(لطفا|لطفاً)\s*/,'');$('#activeModeLabel').textContent='حالت ساخت تصویر';return 'painter';} if(/(بازسازی|بازساز|شبیه.?سازی).*(تصویر|عکس)|(تصویر|عکس).*(بازسازی|بازساز)/.test(t)){go('recreator');$('#activeModeLabel').textContent='حالت بازسازی تصویر';return 'recreator';} if(/(تحلیل|توصیف|بررسی).*(تصویر|عکس)|(تصویر|عکس).*(تحلیل|توصیف)/.test(t)){go('seer');$('#activeModeLabel').textContent='حالت بینایی';return 'seer';} if(/(صوتی|صدايی|صدا|با من حرف بزن|مکالمه صوتی)/.test(t)){go('voice');$('#activeModeLabel').textContent='حالت صوتی';return 'voice';} return ''; },
+  setupDictation(){ const b=$('#chatMic'); if(!b)return; b.title='گفتار به متن سریع فارسی؛ در صورت پشتیبانی از تشخیص‌گر مرورگر استفاده می‌کند'; b.onclick=()=>NestSpeechToText.toggleFastDictation(); },
+  routeRequest(text){ const t=text.toLowerCase(); const videoIntent=/(فیلم|ویدئو|ویدیو|کلیپ).*(بساز|تولید|ایجاد|درست کن)|(بساز|تولید|ایجاد|درست کن).*(فیلم|ویدئو|ویدیو|کلیپ)/.test(t); if(videoIntent){$('#activeModeLabel').textContent='ساخت فیلم هوش مصنوعی';return 'video';} const imageIntent=/(عکس|تصویر|نقاشی|پوستر|لوگو).*(بساز|تولید|ایجاد|درست کن)|(بساز|تولید|ایجاد|درست کن).*(عکس|تصویر|نقاشی|پوستر|لوگو)/.test(t); if(imageIntent){go('painter');$('#painterPrompt').value=text.replace(/^(لطفا|لطفاً)\s*/,'');$('#activeModeLabel').textContent='حالت ساخت تصویر';return 'painter';} if(/(بازسازی|بازساز|شبیه.?سازی).*(تصویر|عکس)|(تصویر|عکس).*(بازسازی|بازساز)/.test(t)){go('recreator');$('#activeModeLabel').textContent='حالت بازسازی تصویر';return 'recreator';} if(/(تحلیل|توصیف|بررسی).*(تصویر|عکس)|(تصویر|عکس).*(تحلیل|توصیف)/.test(t)){go('seer');$('#activeModeLabel').textContent='حالت بینایی';return 'seer';} if(/(صوتی|صدايی|صدا|با من حرف بزن|مکالمه صوتی)/.test(t)){go('voice');$('#activeModeLabel').textContent='حالت صوتی';return 'voice';} return ''; },
   isTextbookLookup(text){ return /(درس\s*[۰-۹0-9]+|فارسی|نگارش|علوم|ریاضی|مطالعات|عربی|قرآن|کتاب\s*درسی|واژه.?های?\s*(جدید|مهم)|کلمات?\s*(جدید|مهم)|معنی\s*واژه|معنی\s*کلمات)/i.test(text) && /(درس|کتاب|واژه|کلمه|معنی|سوال|تمرین|فعالیت|خلاصه)/i.test(text); },
   shouldSearch(text){ return this.isTextbookLookup(text) || /(در\s*وب|وب\s*جست.?وجو|جست.?وجو\s*کن|بگرد|پیدا\s*کن|قیمت|امروز|آخرین|جدیدترین|خبر|اخبار|نرخ|مقایسه\s*کن|منبع|لینک|اطلاعات\s*به.?روز|وضعیت\s*فعلی|تحقیق\s*کن|بررسی\s*کن|اطلاعات\s*درباره|مقاله|منابع\s*معتبر)/i.test(text); },
   hasGradeContext(messages){ return messages.some(m=>m.role==='user' && /(?:پایه|کلاس|مقطع)\s*(?:[۰-۹0-9]+|اول|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|یازدهم|دوازدهم)/i.test(m.content||'')); },
@@ -698,14 +817,15 @@ const Companion={ sessions:[], currentId:null, sending:false,
   save(){ store.set('chat_sessions',this.sessions); store.set('chat_current',this.currentId); },
   get current(){ return this.sessions.find(s=>s.id===this.currentId); },
   renderSessions(){ const list=$('#chatSessions'); if(!list)return; list.innerHTML=''; this.sessions.forEach(s=>{ const el=document.createElement('div'); el.className='session-item'+(s.id===this.currentId?' active':''); el.innerHTML=`<span class="session-item-title">${esc(s.title)}</span>`; el.onclick=()=>{ this.currentId=s.id; this.save(); this.renderSessions(); this.loadSession(s.id); }; list.appendChild(el); }); },
-  loadSession(id){ const s=this.sessions.find(x=>x.id===id); if(!s)return; this.currentId=id; $('#chatPersonality').value=s.personality||'general'; const box=$('#chatMessages'); box.innerHTML=''; if(!s.messages.length){ box.innerHTML=`<div class="chat-empty"><div>پیام جدیدی بنویسید.</div></div>`; return; } s.messages.forEach((m,i)=>this.appendMessage(m,i)); box.scrollTop=box.scrollHeight; },
+  welcomeMarkup(){ const current=this.current; let prior=''; if(current){ const older=this.sessions.filter(x=>x.id!==current.id).sort((a,b)=>(b.updated||0)-(a.updated||0)); for(const session of older){ const msg=[...(session.messages||[])].reverse().find(m=>m.role==='user'&&String(m.content||'').trim()); if(msg){prior=String(msg.content).replace(/\s+/g,' ').trim();break;} } } let line='سلام! خوش اومدی؛ امروز دوست داری درباره چی صحبت کنیم؟'; if(prior){ const short=prior.length>95?prior.slice(0,92)+'…':prior; line='یادم هست آخرین بار درباره «'+short+'» صحبت می‌کردیم؛ دوست داری از همون‌جا ادامه بدیم یا موضوع تازه‌ای رو شروع کنیم؟'; } return `<div class="chat-welcome"><div class="chat-welcome-mark">✦</div><h1>سلام، من چتی‌بات هستم</h1><p>${esc(line)}</p></div>`; },
+  loadSession(id){ const s=this.sessions.find(x=>x.id===id); if(!s)return; this.currentId=id; $('#chatPersonality').value=s.personality||'general'; const box=$('#chatMessages'); box.innerHTML=''; if(!s.messages.length){ box.innerHTML=this.welcomeMarkup(); return; } s.messages.forEach((m,i)=>this.appendMessage(m,i)); box.scrollTop=box.scrollHeight; },
   appendMessage(m,idx){ const box=$('#chatMessages'); const wasAtBottom=(box.scrollHeight-box.scrollTop-box.clientHeight)<100; const empty=box.querySelector('.chat-empty'); if(empty) empty.remove(); const row=document.createElement('div'); row.className='msg-row '+m.role; row.innerHTML=`<div class="msg-avatar">${m.role==='user'?'👤':'🤖'}</div><div><div class="msg-bubble">${this.renderMarkdown(m.content)}</div><div class="msg-actions"><button data-act="copy">📋</button>${m.role==='assistant'?'<button data-act="speak">🔊</button>':''}<button data-act="delete">🗑</button></div></div>`;
     row.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{ const act=b.dataset.act; const s=this.current; if(act==='copy'){ navigator.clipboard?.writeText(m.content); toast('کپی شد','success',1200); } if(act==='speak') this.speak(m.content); if(act==='delete'){ if(s){ s.messages.splice(idx,1); s.updated=Date.now(); this.save(); this.loadSession(this.currentId); } } }); box.appendChild(row); if(wasAtBottom) box.scrollTop=box.scrollHeight; },
   renderMarkdown(text){ let s=esc(text); s=s.replace(/```([\s\S]*?)```/g,(_,c)=>`<pre><code>${c.trim()}</code></pre>`); s=s.replace(/`([^`]+)`/g,'<code>$1</code>'); s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>'); s=s.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'); s=s.replace(/\n/g,'<br>'); return s; },
   async speak(text){ const rows=$$('#chatMessages .msg-row.assistant'); const avatar=rows[rows.length-1]?.querySelector('.msg-avatar'); return await CustomTTS.speak(text,{onStart:()=>avatar?.classList.add('is-speaking'),onEnd:()=>avatar?.classList.remove('is-speaking')}); },
-  async send(){ if(this.sending)return; const input=$('#chatInput'); const text=input.value.trim(); if(!text)return; const routed=this.routeRequest(text); if(routed==='voice'){ $('#voiceTextInput').value=text; return; } if(routed==='painter'){ input.value=''; toast('به حالت نقاش رفتیم؛ پرامپت آماده است.','success'); Painter.generate(); return; } if(routed==='recreator'||routed==='seer'){ input.value=''; toast('این حالت فعال شد؛ لطفاً تصویر را انتخاب کن.','success'); return; } const s=this.current; if(!s){ this.newSession(); return this.send(); } s.messages.push({role:'user',content:text}); if(s.messages.length===1) s.title=text.slice(0,30)+(text.length>30?'…':''); s.updated=Date.now(); this.save(); input.value=''; input.style.height='auto'; this.appendMessage({role:'user',content:text},s.messages.length-1); this.renderSessions(); await this.respond(); },
-  async respond(){ if(this.sending)return; this.sending=true; const s=this.current; if(!s){ this.sending=false; return; } const box=$('#chatMessages'); const wasAtBottom=(box.scrollHeight-box.scrollTop-box.clientHeight)<120; const typing=document.createElement('div'); typing.className='msg-row assistant msg typing'; typing.innerHTML='<div class="msg-avatar">🤖</div><div><div class="msg-bubble">...</div></div>'; box.appendChild(typing); if(wasAtBottom)box.scrollTop=box.scrollHeight; $('#chatStatus').textContent='در حال فکر کردن...';
-    try{ const recent=s.messages.slice(-8).map(m=>({role:m.role,content:m.content})); const lastUser=s.messages.filter(m=>m.role==='user').slice(-1)[0]?.content||''; const textbook=this.isTextbookLookup(lastUser); const needsGrade=textbook && /درس\s*[۰-۹0-9]+/i.test(lastUser) && !this.hasGradeContext(s.messages) && !/(پایه|کلاس|مقطع)\s*[۰-۹0-9]/i.test(lastUser); let research=''; let hamyarSource=null; let searchUnavailable=false; if(this.shouldSearch(lastUser) && !needsGrade){ $('#chatStatus').textContent=textbook?'📚 در حال دریافت مستقیم متن همیار...':'🌐 در حال جست‌وجوی وب و جمع‌آوری منابع...'; /* هنگام جست‌وجو صدا تولید نکن؛ پاسخ متنی باید بدون انتظار برای موتور صوتی نمایش داده شود. */ try { const found=await this.searchWeb(lastUser,recent.filter(m=>m.role==='user').map(m=>m.content).join(' ')); if(textbook && /ششم|ششمی|پایه\s*۶|پایه\s*6|کلاس\s*۶|کلاس\s*6/i.test(lastUser+' '+recent.filter(m=>m.role==='user').map(m=>m.content).join(' '))) hamyarSource=found; research='\n\nنتایج جست‌وجوی وب (ممکن است ناقص یا نیازمند بررسی باشند):\n'+found.text+'\n\nپیوندهای پیدا شده: '+found.links.join(' | ')+'\nمحتوای سایت همیار دارای حق نشر است؛ متن را عیناً و کامل کپی نکن. پاسخ را با بیان خودت خلاصه و بازنویسی کن، فقط اطلاعات لازم را ارائه بده و لینک مستقیم منبع را حتماً بیاور. فقط بر اساس محتوای بازیابی‌شده پاسخ بده و اگر صفحه دقیق درس پیدا نشد، شفاف اعلام کن.'; } catch(searchError) { console.warn('Web search unavailable:', searchError); searchUnavailable=true; $('#chatStatus').textContent='⚠ جست‌وجوی وب وصل نشد؛ پاسخ معمولی را ادامه می‌دهم.'; } } const sys=(PERSONALITIES[s.personality]||PERSONALITIES.general)+(needsGrade?'\nاین درخواست درباره درس کتاب درسی است، اما پایه/کلاس مشخص نیست. فعلاً جست‌وجو و حدس نزن؛ فقط یک سؤال کوتاه بپرس که کتاب فارسی کدام پایه یا کلاس مدنظر است. پس از دریافت پایه، متن دقیق همان درس و واژه‌ها را از منابع معتبر پیدا کن.':'')+(textbook?'\nبرای پاسخ درسی، پایه و نام کتاب را دقیق رعایت کن. واژه‌ها و معنی‌ها را از متن درس یا منبع معتبر استخراج کن؛ بین واژه‌های واقعاً موجود در متن و معنی‌هایی که از منبع کمکی تأیید شده‌اند تمایز بگذار و هیچ واژه‌ای را حدس نزن.':'')+(searchUnavailable?'\nجست‌وجوی وب در این اجرا ناموفق بود و هیچ صفحه‌ای باز یا بررسی نشده است؛ هرگز ادعا نکن جست‌وجو انجام شده. مهم: به‌هیچ‌وجه به‌عنوان راه‌حل خودکار از کاربر عکس درس یا تصویر صفحه نخواه. اگر پایه/نام کتاب/شماره درس مشخص است، پاسخ دقیق و منبع‌محور را جعل نکن؛ کوتاه توضیح بده جست‌وجو موقتاً در دسترس نیست و لینک جست‌وجوی مستقیم را که در پیام کاربر بعدی آمده ارائه کن. فقط اگر خودِ درخواست تحلیل تصویر باشد، عکس بخواه.':''); const messages=[{role:'system',content:sys+(research?'\nبرای پرسش‌های وابسته به زمان، فقط از نتایج جست‌وجوی پیوست استفاده کن و عدم قطعیت را اعلام کن.':'')}].concat(recent); if(research) messages.push({role:'user',content:'محتوای گردآوری‌شده از وب برای پاسخ به پرسش بالا:\n'+research}); if(searchUnavailable){ const lessonMatch=lastUser.match(/درس\s*([۰-۹0-9]+|اول|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|یازدهم|دوازدهم)/); const ordinalMap={'اول':'1','دوم':'2','سوم':'3','چهارم':'4','پنجم':'5','ششم':'6','هفتم':'7','هشتم':'8','نهم':'9','دهم':'10','یازدهم':'11','دوازدهم':'12'}; const rawLesson=lessonMatch?.[1]||''; const lessonNo=ordinalMap[rawLesson]||rawLesson.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); const hamyarLesson=lessonNo?'\nصفحه مستقیم همیار برای بررسی دستی: https://hamyar.me/'+encodeURIComponent('معنی-درس-'+lessonNo+'-فارسی-ششم')+'/':'\nصفحه پایه ششم همیار: https://hamyar.me/topics/%D9%BE%D8%A7%DB%8C%D9%87-%D8%B4%D8%B4%D9%85/'; messages.push({role:'user',content:'دریافت خودکار صفحه همیار در این اجرا موفق نشد. صادقانه و کوتاه بگو فعلاً نتوانستی محتوای صفحه را بخوانی. لینک مستقیم همیار را ارائه کن؛ لینک گوگل نساز، وانمود نکن محتوا را دیده‌ای و به‌عنوان جایگزین از کاربر عکس درس نخواه. فقط اگر خود کاربر درخواست تحلیل تصویر کرده باشد عکس بخواه.'+hamyarLesson}); } let reply='';
+  async send(){ if(this.sending)return; const input=$('#chatInput'); let text=input.value.trim(); if(!text&&!this.pendingImage)return; if(this.pendingImage&&!text)text='لطفاً این تصویر را تحلیل کن و متن‌های داخل آن را هم بخوان.'; const attachedImage=this.pendingImage; this.pendingImage=null; const imageBtn=$('#chatImageBtn');if(imageBtn)imageBtn.textContent='🖼️'; const routed=attachedImage?'':this.routeRequest(text); if(routed==='voice'){ $('#voiceTextInput').value=text; return; } if(routed==='video'){ input.value=''; input.style.height='auto'; this.sending=true; createChatVideo(text).finally(()=>{this.sending=false;}); return; } if(routed==='painter'){ input.value=''; toast('به حالت نقاش رفتیم؛ پرامپت آماده است.','success'); Painter.generate(); return; } if(routed==='recreator'||routed==='seer'){ input.value=''; toast('این حالت فعال شد؛ لطفاً تصویر را انتخاب کن.','success'); return; } const s=this.current; if(!s){ this.newSession(); return this.send(); } s.messages.push({role:'user',content:text+(attachedImage?' [تصویر پیوست: '+attachedImage.name+']':'')}); if(s.messages.length===1) s.title=text.slice(0,30)+(text.length>30?'…':''); s.updated=Date.now(); this.save(); input.value=''; input.style.height='auto'; this.appendMessage({role:'user',content:text+(attachedImage?'\n🖼️ تصویر پیوست شد':'')},s.messages.length-1); this.renderSessions(); await this.respond(attachedImage); },
+  async respond(attachedImage=null){ if(this.sending)return; this.sending=true; const s=this.current; if(!s){ this.sending=false; return; } const box=$('#chatMessages'); const wasAtBottom=(box.scrollHeight-box.scrollTop-box.clientHeight)<120; const typing=document.createElement('div'); typing.className='msg-row assistant msg typing'; typing.innerHTML='<div class="msg-avatar">🤖</div><div><div class="msg-bubble">بذار چک کنم…</div></div>'; box.appendChild(typing); if(wasAtBottom)box.scrollTop=box.scrollHeight; $('#chatStatus').textContent='بذار چک کنم؛ دارم پاسخ رو آماده می‌کنم...'; if(this.speakReplies){this.waitSpeech=true;CustomTTS.speak('بذار چک کنم',{rate:1.3}).catch(()=>{});}
+    try{ const recent=s.messages.slice(-8).map(m=>({role:m.role,content:m.content})); const lastUser=s.messages.filter(m=>m.role==='user').slice(-1)[0]?.content||''; const textbook=this.isTextbookLookup(lastUser); const needsGrade=textbook && /درس\s*[۰-۹0-9]+/i.test(lastUser) && !this.hasGradeContext(s.messages) && !/(پایه|کلاس|مقطع)\s*[۰-۹0-9]/i.test(lastUser); let research=''; let hamyarSource=null; let searchUnavailable=false; if(this.shouldSearch(lastUser) && !needsGrade){ $('#chatStatus').textContent=textbook?'📚 در حال دریافت مستقیم متن همیار...':'🌐 در حال جست‌وجوی وب و جمع‌آوری منابع...'; /* هنگام جست‌وجو صدا تولید نکن؛ پاسخ متنی باید بدون انتظار برای موتور صوتی نمایش داده شود. */ try { const found=await this.searchWeb(lastUser,recent.filter(m=>m.role==='user').map(m=>m.content).join(' ')); if(textbook && /ششم|ششمی|پایه\s*۶|پایه\s*6|کلاس\s*۶|کلاس\s*6/i.test(lastUser+' '+recent.filter(m=>m.role==='user').map(m=>m.content).join(' '))) hamyarSource=found; research='\n\nنتایج جست‌وجوی وب (ممکن است ناقص یا نیازمند بررسی باشند):\n'+found.text+'\n\nپیوندهای پیدا شده: '+found.links.join(' | ')+'\nمحتوای سایت همیار دارای حق نشر است؛ متن را عیناً و کامل کپی نکن. پاسخ را با بیان خودت خلاصه و بازنویسی کن، فقط اطلاعات لازم را ارائه بده و لینک مستقیم منبع را حتماً بیاور. فقط بر اساس محتوای بازیابی‌شده پاسخ بده و اگر صفحه دقیق درس پیدا نشد، شفاف اعلام کن.'; } catch(searchError) { console.warn('Web search unavailable:', searchError); searchUnavailable=true; $('#chatStatus').textContent='⚠ جست‌وجوی وب وصل نشد؛ پاسخ معمولی را ادامه می‌دهم.'; } } const sys=(PERSONALITIES[s.personality]||PERSONALITIES.general)+(needsGrade?'\nاین درخواست درباره درس کتاب درسی است، اما پایه/کلاس مشخص نیست. فعلاً جست‌وجو و حدس نزن؛ فقط یک سؤال کوتاه بپرس که کتاب فارسی کدام پایه یا کلاس مدنظر است. پس از دریافت پایه، متن دقیق همان درس و واژه‌ها را از منابع معتبر پیدا کن.':'')+(textbook?'\nبرای پاسخ درسی، پایه و نام کتاب را دقیق رعایت کن. واژه‌ها و معنی‌ها را از متن درس یا منبع معتبر استخراج کن؛ بین واژه‌های واقعاً موجود در متن و معنی‌هایی که از منبع کمکی تأیید شده‌اند تمایز بگذار و هیچ واژه‌ای را حدس نزن.':'')+(searchUnavailable?'\nجست‌وجوی وب در این اجرا ناموفق بود و هیچ صفحه‌ای باز یا بررسی نشده است؛ هرگز ادعا نکن جست‌وجو انجام شده. مهم: به‌هیچ‌وجه به‌عنوان راه‌حل خودکار از کاربر عکس درس یا تصویر صفحه نخواه. اگر پایه/نام کتاب/شماره درس مشخص است، پاسخ دقیق و منبع‌محور را جعل نکن؛ کوتاه توضیح بده جست‌وجو موقتاً در دسترس نیست و لینک جست‌وجوی مستقیم را که در پیام کاربر بعدی آمده ارائه کن. فقط اگر خودِ درخواست تحلیل تصویر باشد، عکس بخواه.':''); const messages=[{role:'system',content:sys+(research?'\nبرای پرسش‌های وابسته به زمان، فقط از نتایج جست‌وجوی پیوست استفاده کن و عدم قطعیت را اعلام کن.':'')+(attachedImage?'\nکاربر یک تصویر هم پیوست کرده است. هم‌زمان متن سؤال و تصویر را تحلیل کن؛ نوشته‌های داخل عکس را در صورت خوانا بودن استخراج کن، به جزئیات تصویر توجه کن و پاسخ را مستقیم و فارسی بده.':'')}].concat(recent); if(attachedImage){const lastMsg=messages[messages.length-1];lastMsg.content=[{type:'text',text:String(lastMsg.content||'')+'\nلطفاً متن و تصویر پیوست را با هم بررسی کن.'},{type:'image_url',image_url:{url:attachedImage.dataUrl}}];} if(research) messages.push({role:'user',content:'محتوای گردآوری‌شده از وب برای پاسخ به پرسش بالا:\n'+research}); if(searchUnavailable){ const lessonMatch=lastUser.match(/درس\s*([۰-۹0-9]+|اول|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|یازدهم|دوازدهم)/); const ordinalMap={'اول':'1','دوم':'2','سوم':'3','چهارم':'4','پنجم':'5','ششم':'6','هفتم':'7','هشتم':'8','نهم':'9','دهم':'10','یازدهم':'11','دوازدهم':'12'}; const rawLesson=lessonMatch?.[1]||''; const lessonNo=ordinalMap[rawLesson]||rawLesson.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); const hamyarLesson=lessonNo?'\nصفحه مستقیم همیار برای بررسی دستی: https://hamyar.me/'+encodeURIComponent('معنی-درس-'+lessonNo+'-فارسی-ششم')+'/':'\nصفحه پایه ششم همیار: https://hamyar.me/topics/%D9%BE%D8%A7%DB%8C%D9%87-%D8%B4%D8%B4%D9%85/'; messages.push({role:'user',content:'دریافت خودکار صفحه همیار در این اجرا موفق نشد. صادقانه و کوتاه بگو فعلاً نتوانستی محتوای صفحه را بخوانی. لینک مستقیم همیار را ارائه کن؛ لینک گوگل نساز، وانمود نکن محتوا را دیده‌ای و به‌عنوان جایگزین از کاربر عکس درس نخواه. فقط اگر خود کاربر درخواست تحلیل تصویر کرده باشد عکس بخواه.'+hamyarLesson}); } let reply='';
       if(hamyarSource && hamyarSource.text){
         // صفحه با روش دریافت قبلی خوانده می‌شود؛ سپس مدل فقط پاسخ مرتبط را از متن پاک‌سازی‌شده استخراج می‌کند.
         const extracted=this.cleanHamyarContent(hamyarSource.text).replace(/\n{3,}/g,'\n\n').trim().slice(0,12000);
@@ -722,8 +842,8 @@ const Companion={ sessions:[], currentId:null, sending:false,
       }else{
         reply=await aiTextSmart(messages,{max_tokens:900});
       }
-      typing.remove(); s.messages.push({role:'assistant',content:reply}); s.updated=Date.now(); this.save(); this.appendMessage({role:'assistant',content:reply},s.messages.length-1); if(this.speakReplies){ const speechText=reply; setTimeout(()=>{ if(this.speakReplies) this.speak(speechText); },180); } }
-    catch(e){ typing.remove(); const raw=(e && e.message) ? e.message : ''; const networkFailure=(navigator.onLine===false || e?.name==='AbortError' || e instanceof TypeError || /fetch|network|networkerror|failed to fetch|اتصال|ارتباط|زمان انتظار|جست.?وجوی وب در دسترس/i.test(raw)); const friendly=networkFailure?'متأسفم، اتصال اینترنت ناپایدار است. لطفاً به جایی با اینترنت قوی‌تر برو و دوباره امتحان کن.':(raw||'متأسفم، سرویس فعلاً پاسخگو نیست. کمی بعد دوباره امتحان کن.'); s.messages.push({role:'assistant',content:friendly}); this.save(); this.appendMessage({role:'assistant',content:friendly},s.messages.length-1); if(this.speakReplies){ const speechText=friendly; setTimeout(()=>{ if(this.speakReplies) this.speak(speechText); },180); } } finally{ this.sending=false; $('#chatStatus').textContent = window.__lastService ? ('پاسخ از سرویس: ' + window.__lastService) : ''; } }
+      this.waitSpeech=false;typing.remove(); s.messages.push({role:'assistant',content:reply}); s.updated=Date.now(); this.save(); this.appendMessage({role:'assistant',content:reply},s.messages.length-1); if(this.speakReplies){ const speechText=reply; setTimeout(()=>{ if(this.speakReplies) this.speak(speechText); },180); } }
+    catch(e){ this.waitSpeech=false;typing.remove(); const raw=(e && e.message) ? e.message : ''; const networkFailure=(navigator.onLine===false || e?.name==='AbortError' || e instanceof TypeError || /fetch|network|networkerror|failed to fetch|اتصال|ارتباط|زمان انتظار|جست.?وجوی وب در دسترس/i.test(raw)); const friendly=networkFailure?'متأسفم، اتصال اینترنت ناپایدار است. لطفاً به جایی با اینترنت قوی‌تر برو و دوباره امتحان کن.':(raw||'متأسفم، سرویس فعلاً پاسخگو نیست. کمی بعد دوباره امتحان کن.'); s.messages.push({role:'assistant',content:friendly}); this.save(); this.appendMessage({role:'assistant',content:friendly},s.messages.length-1); if(this.speakReplies){ const speechText=friendly; setTimeout(()=>{ if(this.speakReplies) this.speak(speechText); },180); } } finally{ this.waitSpeech=false;this.sending=false; $('#chatStatus').textContent = window.__lastService ? ('پاسخ از سرویس: ' + window.__lastService) : ''; } }
 };
 /* ============ موتورهای گفتار هوش مصنوعی در مرورگر؛ بدون speechSynthesis ============ */
 const TTSModelProgress = {
@@ -896,7 +1016,7 @@ const TinyAvaWorker = {
     if(!samples?.length)return;
     const b=ctx.createBuffer(1,samples.length,sampleRate||24000);b.copyToChannel(samples,0);
     const src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);
-    const at=Math.max(ctx.currentTime+0.015,this.nextPlayTime);src.start(at);this.nextPlayTime=at+b.duration+0.07;
+    const at=Math.max(ctx.currentTime+0.015,this.nextPlayTime);src.start(at);this.nextPlayTime=at+b.duration+0.012;
     this.sources.push(src);src.onended=()=>{this.sources=this.sources.filter(x=>x!==src);};
   }
 };
@@ -923,24 +1043,28 @@ const CustomTTS = {
     return this.modelPromise;
   },
   stop(){ this.gen++; this.queue=[]; this.playing=false; if(this.activeTinyId)TinyAvaWorker.cancel(this.activeTinyId);TinyAvaWorker.stopAll();if(this.audio){ try{this.audio.stop(0);this.audio.disconnect();}catch{} this.audio=null; } },
-  async speak(text,{rate=1,onStart=null,onEnd=null}={}){
+  async speak(text,{rate=1.3,onStart=null,onEnd=null}={}){
+    // Split at punctuation and insert a controlled one-second pause, like natural live speech.
+    const raw=String(text||'').replace(/```[\s\S]*?```/g,' ').replace(/`([^`]*)`/g,'$1').replace(/https?:\/\/\S+/g,' ').replace(/[\p{Extended_Pictographic}\p{Emoji_Component}]/gu,' ');
+    const parts=(raw.match(/[^،؛.!؟?…]+[،؛.!؟?…]?/gu)||[]).map(x=>x.replace(/[\p{S}]/gu,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
+    if(!parts.length){onEnd?.();return false;}
     this.stop();const myGen=this.gen;this.rate=rate;this.playing=true;onStart?.();let anyPlayed=false;
     try{
       await this.loadModel();if(myGen!==this.gen)return false;
       const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)throw new Error('این مرورگر از Web Audio پشتیبانی نمی‌کند.');
       if(!this.audioContext)this.audioContext=new Ctx({latencyHint:'interactive',sampleRate:24000});
-      const ctx=this.audioContext;if(ctx.state==='suspended')await ctx.resume();
-      if(myGen!==this.gen)return false;
+      const ctx=this.audioContext;if(ctx.state==='suspended')await ctx.resume();if(myGen!==this.gen)return false;
       TinyAvaWorker.nextPlayTime=ctx.currentTime+0.02;
-      const run=TinyAvaWorker.speak(String(text||''),(samples,sampleRate)=>{
-        if(myGen!==this.gen)return;
-        TinyAvaWorker.enqueue(samples,sampleRate,ctx);anyPlayed=true;
-      }, this.rate, ($('#voiceSelect')?.value||'mana'));
-      this.activeTinyId=TinyAvaWorker.seq;
-      await run;
-      if(myGen===this.gen && anyPlayed){
+      for(let i=0;i<parts.length;i++){
+        if(myGen!==this.gen) return false;
+        const part=parts[i];
+        const run=TinyAvaWorker.speak(part,(samples,sampleRate)=>{if(myGen!==this.gen)return;TinyAvaWorker.enqueue(samples,sampleRate,ctx);anyPlayed=true;},this.rate,($('#voiceSelect')?.value||'mana'));
+        this.activeTinyId=TinyAvaWorker.seq;
+        await run;
+        if(myGen!==this.gen)return false;
         const remaining=Math.max(0,(TinyAvaWorker.nextPlayTime-ctx.currentTime)*1000);
-        if(remaining>0)await new Promise(r=>setTimeout(r,Math.min(remaining+80,120000)));
+        if(remaining>0)await new Promise(r=>setTimeout(r,Math.min(remaining+40,120000)));
+        if(/[،؛.!؟?…]$/u.test(part) && i<parts.length-1) await new Promise(r=>setTimeout(r,250));
       }
     }catch(error){if(myGen===this.gen){console.error('tiny-ava Persian TTS error:',error);toast('خطا در موتور گفتار tiny-ava: '+(error.message||'تولید صدا ناموفق بود.'),'error',7000);}}
     finally{if(myGen===this.gen){this.playing=false;this.audio=null;this.activeTinyId=0;onEnd?.();}}
@@ -1005,13 +1129,13 @@ const VoiceChat={ recognition:null, synth:null, isListening:false, isSpeaking:fa
   stopRecording(){if(this.recorder&&this.recorder.state!=='inactive')this.recorder.stop();else{this.releaseMic();this.isListening=false;this.resetOrb();}},
   releaseMic(){if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null;}this.isListening=false;$('#voiceWave').classList.remove('active');},
   resetOrb(){ $('#voiceOrb').classList.remove('listening','thinking','speaking'); $('#voiceOrb').textContent='🎙'; if(!this.isListening && !this.isSpeaking) $('#voiceStatus').textContent='روی دایره کلیک کنید یا تایپ کنید.'; },
-  async processInput(text,source='text'){ if(source==='voice'){this.releaseMic();} this.addTranscript('user',text); $('#voiceOrb').classList.remove('listening'); $('#voiceOrb').classList.add('thinking'); $('#voiceOrb').textContent='🤔'; $('#voiceStatus').textContent='🤔 در حال فکر کردن...';    try{ const sys=PERSONALITIES[this.personality]||PERSONALITIES.general; const messages=[{role:'system',content:sys+' پاسخها را کوتاه و محاورهای بده.'},...this.history.slice(-6),{role:'user',content:text}]; this.history.push({role:'user',content:text}); const reply=await aiTextSmart(messages,{max_tokens:500}); this.history.push({role:'assistant',content:reply}); if(this.history.length>12) this.history=this.history.slice(-12); this.addTranscript('ai',reply); this.speakFull(reply); }
+  async processInput(text,source='text'){ if(source==='voice'){this.releaseMic();} this.addTranscript('user',text); $('#voiceOrb').classList.remove('listening'); $('#voiceOrb').classList.add('thinking'); $('#voiceOrb').textContent='🤔'; $('#voiceStatus').textContent='بذار چک کنم؛ دارم پاسخ رو آماده می‌کنم...';    try{ const sys=PERSONALITIES[this.personality]||PERSONALITIES.general; const messages=[{role:'system',content:sys+' پاسخها را کوتاه و محاورهای بده.'},...this.history.slice(-6),{role:'user',content:text}]; this.history.push({role:'user',content:text}); const reply=await aiTextSmart(messages,{max_tokens:500}); this.history.push({role:'assistant',content:reply}); if(this.history.length>12) this.history=this.history.slice(-12); this.addTranscript('ai',reply); this.speakFull(reply); }
     catch(e){ let msg=(e && e.message) ? e.message : '⚠ سرویس Pollinations جواب نداد. دوباره تلاش کنید.'; $('#voiceStatus').textContent=msg; this.addTranscript('ai',msg); this.resetOrb(); toast(msg,'error',5000); } },
   speakShort(text){ CustomTTS.speak(text, { rate: 1.1 }); },
   speakFull(text){
     if(!text || !text.trim()){ this.isSpeaking=false; this.resetOrb(); return; }
     this.isSpeaking=true; $('#voiceOrb').classList.remove('thinking'); $('#voiceOrb').classList.add('speaking'); $('#voiceOrb').textContent='🔊'; $('#voiceStatus').textContent='🔊 در حال صحبت...';
-    CustomTTS.speak(text, { rate: parseFloat($('#voiceRate')?.value||'1'), onEnd: () => {
+    CustomTTS.speak(text, { rate: parseFloat($('#voiceRate')?.value||'1.3'), onEnd: () => {
       this.isSpeaking=false; this.resetOrb();
       if(this.autoMode){setTimeout(()=>{if(!this.isListening&&!this.isSpeaking)this.toggleListen();},600);}
     }});
@@ -1035,7 +1159,7 @@ document.addEventListener('DOMContentLoaded',()=>{ NestSpeechToText.init(); go('
   const fill=document.getElementById('bootProgressFill');if(fill)fill.style.width='100%';
   const pct=document.getElementById('bootProgressPercent');if(pct)pct.textContent='۱۰۰٪';
   const detail=document.getElementById('bootProgressDetail');if(detail)detail.textContent='مدل صدا هنگام اولین استفاده و به‌صورت خودکار دریافت می‌شود';
-  const status=document.getElementById('bootProgressStatus');if(status)status.textContent='در حال ورود به برنامه...';
+  const status=document.getElementById('bootProgressStatus');if(status)status.textContent='برنامه آماده است؛ موتور صدا هنگام اولین استفاده بارگیری می‌شود.';
   setTimeout(()=>{if(gate)gate.hidden=true;},180);
   // بارگیری پس‌زمینه بعد از ورود؛ رابط کاربری مسدود نمی‌شود و در دفعات بعد از CacheStorage خوانده می‌شود.
   setTimeout(()=>{if(navigator.onLine && !navigator.connection?.saveData) CustomTTS.loadModel().catch(err=>console.warn('Tiny-Ava preload deferred/failed:',err));},3500);
@@ -1060,7 +1184,8 @@ document.addEventListener('DOMContentLoaded',()=>{ NestSpeechToText.init(); go('
 })();
 // هماهنگی ارتفاع برنامه با نوار آدرس و صفحه‌کلید موبایل
 (function fitVisualViewport(){
- const set=()=>{const h=window.visualViewport?.height||window.innerHeight;if(h>0)document.documentElement.style.setProperty('--app-height',h+'px');};
+ const root=document.documentElement;
+ const set=()=>{const h=window.visualViewport?.height||window.innerHeight;if(h>0)root.style.setProperty('--app-height',h+'px');root.dataset.device=window.matchMedia('(max-width: 760px)').matches?'mobile':'desktop';};
  set();window.addEventListener('resize',set,{passive:true});window.visualViewport?.addEventListener('resize',set,{passive:true});window.visualViewport?.addEventListener('scroll',set,{passive:true});
 })();
 </script>
